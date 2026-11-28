@@ -18,9 +18,9 @@ export function useOwnedAgentIds() {
   return useQuery({
     queryKey: ["owned-agents", "arcscan", addresses.identity, address],
     enabled: !!address,
-    staleTime: 3 * 60_000,
-    refetchInterval: false,
-    refetchOnWindowFocus: false,
+    staleTime: 15_000,
+    refetchInterval: 30_000,
+    refetchOnWindowFocus: true,
     retry: 1,
     queryFn: () => fetchOwnedAgentIds(address!),
   });
