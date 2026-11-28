@@ -6,6 +6,7 @@ import { MobileNav } from "./MobileNav";
 import { PullToRefresh } from "./PullToRefresh";
 import { ServiceProvider } from "./ServiceUnreachable";
 import { TopNav } from "./TopNav";
+import { CreateJobFab } from "./CreateJobFab";
 
 const TITLES: [RegExp, string][] = [
   [/^\/$/, "Dashboard"],
@@ -40,6 +41,7 @@ export function AppShell() {
       </main>
       <PullToRefresh />
       <MobileNav />
+      <CreateJobFab />
       <ToastHost />
     </div>
   );

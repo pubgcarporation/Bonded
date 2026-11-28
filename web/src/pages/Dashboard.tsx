@@ -2,7 +2,6 @@ import { useMemo, useState, type ComponentType } from "react";
 import { Link } from "react-router-dom";
 import { useAccount } from "wagmi";
 import { ServiceGate } from "@/components/layout/ServiceUnreachable";
-import { TopHeader } from "@/components/layout/TopHeader";
 import { JobCard, JobListSkeleton } from "@/components/jobs/JobCard";
 import { HeroArt } from "@/components/ui/HeroArt";
 import { RecentActivity } from "@/components/dashboard/RecentActivity";
@@ -94,20 +93,6 @@ export function DashboardPage() {
 
   return (
     <div>
-      <TopHeader
-        title="Welcome back!"
-        subtitle="Here's what's happening with Bonded"
-        actions={
-          <Link
-            to="/jobs/new"
-            className="accent-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs md:px-3 md:py-2 md:text-[13px]"
-          >
-            Create Job
-            <IconPlus size={13} />
-          </Link>
-        }
-      />
-
       <ServiceGate>
       <section className="hero-card fade-up mb-3 overflow-hidden rounded-3xl p-5 md:mb-4 md:p-8">
         <HeroArt className="pointer-events-none absolute -right-2 top-3 h-[132px] w-[170px] md:right-8 md:top-6 md:h-[210px] md:w-[270px]" />
