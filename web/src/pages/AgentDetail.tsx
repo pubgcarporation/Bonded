@@ -5,6 +5,7 @@ import { isAddress, formatUnits, parseAbi } from "viem";
 import { useAccount, useReadContract } from "wagmi";
 import { useOwnedAgentIds } from "@/hooks/useIdentity";
 import { WalletActivityRow } from "@/components/activity/WalletActivityRow";
+import { ActivationCard } from "@/components/agents/ActivationCard";
 import { RobotIcon } from "@/components/agents/RobotIcon";
 import { AmountChips } from "@/components/ui/AmountChips";
 import { StatusBadge, JOB_STATUS_VISUAL } from "@/components/ui/StatusBadge";
@@ -81,12 +82,13 @@ function statusLabel(agent: {
   pendingSlash: boolean;
   active: boolean;
   offline: boolean;
+  stake: bigint;
 }) {
   if (agent.retired) return { text: "Retired", tone: "bg-navy/10 text-[var(--color-muted)]" };
   if (agent.pendingSlash) return { text: "Pending slash", tone: "bg-danger/15 text-[var(--color-danger)]" };
   if (agent.active) return { text: "Active", tone: "bg-success/15 text-[var(--color-success)]" };
   if (agent.offline) return { text: "Offline", tone: "bg-orange/15 text-[var(--color-orange)]" };
-  return { text: "Inactive", tone: "bg-navy/10 text-[var(--color-muted)]" };
+  return { text: agent.stake > 0n ? "Setup needed" : "Inactive", tone: "bg-navy/10 text-[var(--color-muted)]" };
 }
 
 function scoreBucket(scoreTenths: number): 1 | 2 | 3 | 4 | 5 {
@@ -370,6 +372,17 @@ export function AgentDetailPage() {
           </div>
         </div>
       </section>
+
+      {isOwner && (
+        <ActivationCard
+          agentId={agentId}
+          agent={agent}
+          run={run}
+          write={(a) => writeContractAsync(a as Parameters<typeof writeContractAsync>[0])}
+          onStake={goStake}
+          busy={isPending}
+        />
+      )}
 
       <div className="flex gap-0.5 overflow-x-auto no-scrollbar border-b border-[var(--color-line)]">
         {TABS.map((t) => (

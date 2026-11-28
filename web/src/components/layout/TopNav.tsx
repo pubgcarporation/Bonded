@@ -39,7 +39,7 @@ export function TopNav() {
     >
       <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" aria-label="Bonded home">
         <IconLogoMark size={30} />
-        <span className="truncate font-[family-name:var(--font-display)] text-[18px] font-bold italic tracking-tight">
+        <span className="pr-1.5 font-[family-name:var(--font-display)] text-[18px] font-bold italic tracking-tight">
           Bonded
         </span>
       </Link>
