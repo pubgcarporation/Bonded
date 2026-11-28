@@ -142,11 +142,11 @@ export function ToastHost() {
   if (!toasts.length) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[48px] z-[80] flex flex-col items-center gap-0.5 px-0.5 md:bottom-5 md:gap-2 md:px-4">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[96px] z-[80] flex flex-col items-center gap-0.5 px-0.5 md:bottom-5 md:gap-2 md:px-4">
       {toasts.map((t) => (
         <div
           key={t.id}
-          className={`pointer-events-auto w-full max-w-md rounded-md border bg-[var(--color-panel)] shadow-[0_12px_30px_-12px_rgba(18,45,69,0.35)] md:rounded-xl ${TONE[t.tone]} ${
+          className={`pointer-events-auto w-full max-w-md rounded-md border bg-[var(--color-panel)] shadow-[0_12px_30px_-12px_rgba(0,0,0,0.6)] md:rounded-xl ${TONE[t.tone]} ${
             t.leaving ? "toast-out" : "toast-in"
           }`}
         >

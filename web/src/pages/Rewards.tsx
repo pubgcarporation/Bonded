@@ -47,7 +47,7 @@ export function RewardsPage() {
         </p>
         <Link
           to="/jobs"
-          className="mt-5 inline-flex min-h-[44px] items-center rounded-xl bg-white px-4 text-[13px] font-bold text-[var(--color-navy)] transition hover:bg-white/90"
+          className="accent-btn mt-5 inline-flex min-h-[48px] items-center rounded-2xl px-6 text-[14px]"
         >
           Browse open jobs
         </Link>

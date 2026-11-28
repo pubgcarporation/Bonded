@@ -104,7 +104,7 @@ export function AgentOnboarding({
             className="pointer-events-none absolute inset-0 opacity-40"
             style={{
               background:
-                "radial-gradient(ellipse 70% 55% at 50% 0%, rgba(16,97,166,0.10), transparent 70%)",
+                "radial-gradient(ellipse 70% 55% at 50% 0%, rgba(139,92,246,0.22), transparent 70%)",
             }}
           />
           <div className="relative mx-auto max-w-lg text-center">

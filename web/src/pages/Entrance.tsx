@@ -24,6 +24,7 @@ import {
   IconLock,
   IconUser,
 } from "@/components/ui/Icons";
+import { HeroArt } from "@/components/ui/HeroArt";
 import { useScrollHide } from "@/hooks/useScrollHide";
 import { useProtocolStats } from "@/hooks/useProtocolStats";
 import { BOND_BP, CANCEL_FEE_BP, EVALUATOR_FEE_BP, RESOLVE_WINDOW_SEC } from "@/config/contracts";
@@ -60,11 +61,11 @@ const PREVIEW_ACTIVITY = [
 ] as const;
 
 const DONUT = [
-  { label: "Open", color: "#1a8047", pct: 39.4 },
-  { label: "Claimed", color: "#b45f06", pct: 19.7 },
-  { label: "Submitted", color: "#0e7c86", pct: 16.9 },
-  { label: "Completed", color: "#122d45", pct: 18.3 },
-  { label: "Disputed", color: "#6b4fb8", pct: 5.6 },
+  { label: "Open", color: "#34d399", pct: 39.4 },
+  { label: "Claimed", color: "#fbbf24", pct: 19.7 },
+  { label: "Submitted", color: "#22d3ee", pct: 16.9 },
+  { label: "Completed", color: "#818cf8", pct: 18.3 },
+  { label: "Disputed", color: "#e879f9", pct: 5.6 },
 ] as const;
 
 const STATS = [
@@ -297,7 +298,7 @@ export function EntrancePage() {
   return (
     <div id="top" className="entrance relative w-full text-[var(--color-text)]">
       <header
-        className={`sticky top-0 z-40 flex w-full items-center justify-between gap-3 bg-[#f6f1e7]/85 px-4 py-3 backdrop-blur-md transition-transform duration-200 ease-out sm:px-10 sm:py-4 xl:px-16 ${
+        className={`sticky top-0 z-40 flex w-full items-center justify-between gap-3 bg-[#07060f]/70 px-4 py-3 backdrop-blur-md transition-transform duration-200 ease-out sm:px-10 sm:py-4 xl:px-16 ${
           hidden ? "-translate-y-full pointer-events-none" : "translate-y-0"
         }`}
       >
@@ -313,7 +314,7 @@ export function EntrancePage() {
         <button
           type="button"
           onClick={openConnectModal}
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[var(--color-navy)] px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-[var(--color-accent)] sm:px-4 sm:py-2.5"
+          className="inline-flex shrink-0 items-center gap-2 accent-btn rounded-xl px-3.5 py-2 text-[13px] sm:px-4 sm:py-2.5"
         >
           <IconWallet size={15} />
           Log in
@@ -322,12 +323,12 @@ export function EntrancePage() {
 
       <section className="relative flex min-h-dvh w-full flex-col overflow-hidden">
         <div className="entrance-grid pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute -left-[12%] bottom-[-18%] h-[70vh] w-[70vh] rounded-full bg-[var(--color-accent)]/[0.10] blur-[130px]" />
-        <div className="pointer-events-none absolute -right-[8%] top-[8%] h-[62vh] w-[62vh] rounded-full bg-[#b45f06]/[0.12] blur-[140px]" />
+        <div className="pointer-events-none absolute -left-[12%] bottom-[-18%] h-[70vh] w-[70vh] rounded-full bg-[#6d28d9]/[0.35] blur-[130px]" />
+        <div className="pointer-events-none absolute -right-[8%] top-[8%] h-[62vh] w-[62vh] rounded-full bg-[#4f46e5]/[0.28] blur-[140px]" />
 
         <div className="relative z-10 grid min-h-0 w-full flex-1 grid-cols-1 items-center gap-8 px-4 pb-4 pt-2 sm:gap-10 sm:px-10 lg:grid-cols-[1fr_1.08fr] lg:gap-12 xl:gap-16 xl:px-16">
           <div className="min-w-0">
-            <div className="fade-up mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--color-muted)] backdrop-blur">
+            <div className="fade-up mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-white/[0.06] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--color-muted)] backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-success)]" />
               Live on Arc Testnet
             </div>
@@ -366,7 +367,7 @@ export function EntrancePage() {
         </div>
 
         <div className="relative z-10 w-full shrink-0 px-4 pb-4 sm:px-10 xl:px-16">
-          <div className="grid w-full grid-cols-2 gap-4 rounded-2xl border border-[var(--color-line)] bg-white/80 shadow-[0_14px_34px_-20px_rgba(18,45,69,0.2)] px-4 py-4 backdrop-blur-md sm:grid-cols-4 sm:gap-6 sm:px-8 sm:py-5">
+          <div className="grid w-full grid-cols-2 gap-4 panel rounded-2xl px-4 py-4 backdrop-blur-md sm:grid-cols-4 sm:gap-6 sm:px-8 sm:py-5">
             {liveStats.map((s) => (
               <div key={s.label} className="flex items-center gap-3">
                 <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full sm:h-11 sm:w-11 ${s.tone}`}>
@@ -403,7 +404,7 @@ export function EntrancePage() {
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {TRUST.map((t) => (
-            <div key={t.title} className="rounded-2xl border border-[var(--color-line)] bg-white shadow-[0_1px_2px_rgba(18,45,69,0.04),0_14px_34px_-18px_rgba(18,45,69,0.18)] px-5 py-5">
+            <div key={t.title} className="panel rounded-2xl px-5 py-5">
               <span className={`mb-3 grid h-10 w-10 place-items-center rounded-full ${t.tone}`}>
                 <t.Icon size={16} />
               </span>
@@ -430,7 +431,7 @@ export function EntrancePage() {
           {ROLES.map((r) => (
             <div
               key={r.title}
-              className="panel-hover rounded-2xl border border-[var(--color-line)] bg-white px-5 py-5 shadow-[0_1px_2px_rgba(18,45,69,0.04)]"
+              className="panel panel-hover rounded-2xl px-5 py-5 shadow-[0_1px_2px_rgba(18,45,69,0.04)]"
             >
               <span className={`mb-3 grid h-10 w-10 place-items-center rounded-xl ${r.tone}`}>
                 <r.Icon size={17} />
@@ -460,7 +461,7 @@ export function EntrancePage() {
         </p>
         <div className="relative mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {ECOSYSTEM.map((e) => (
-            <div key={e.title} className="rounded-2xl border border-[var(--color-line)] bg-white shadow-[0_1px_2px_rgba(18,45,69,0.04),0_14px_34px_-18px_rgba(18,45,69,0.18)] px-4 py-4">
+            <div key={e.title} className="panel rounded-2xl px-4 py-4">
               <span className={`mb-3 grid h-9 w-9 place-items-center rounded-full ${e.tone}`}>
                 <e.Icon size={15} />
               </span>
@@ -485,7 +486,7 @@ export function EntrancePage() {
           {STEPS.map((s, i) => (
             <div key={s.title} className="relative text-center lg:px-1 lg:text-left">
               {i < STEPS.length - 1 && (
-                <div className="pointer-events-none absolute left-[calc(50%+22px)] top-5 hidden h-px w-[calc(100%-22px)] border-t border-dashed border-[var(--color-navy)]/25 lg:block" />
+                <div className="pointer-events-none absolute left-[calc(50%+22px)] top-5 hidden h-px w-[calc(100%-22px)] border-t border-dashed border-white/20 lg:block" />
               )}
               <div className="flex flex-col items-center gap-1.5 lg:items-start">
                 <span className={`relative z-[1] grid h-11 w-11 place-items-center rounded-full ${s.tone}`}>
@@ -512,7 +513,7 @@ export function EntrancePage() {
           {FEES.map((f) => (
             <div
               key={f.label}
-              className="rounded-2xl border border-[var(--color-line)] bg-white px-4 py-4 shadow-[0_1px_2px_rgba(18,45,69,0.04)]"
+              className="panel rounded-2xl px-4 py-4 shadow-[0_1px_2px_rgba(18,45,69,0.04)]"
             >
               <div className="text-[1.6rem] font-bold leading-none tracking-[-0.03em] tabular-nums text-[var(--color-accent)]">
                 {f.value}
@@ -526,6 +527,7 @@ export function EntrancePage() {
 
       <section className="px-4 pb-4 sm:px-10 xl:px-16">
         <div className="hero-card overflow-hidden rounded-3xl px-6 py-9 text-center sm:px-12 sm:py-12">
+          <HeroArt className="pointer-events-none absolute -right-4 -top-3 hidden h-44 w-56 opacity-90 sm:block" />
           <h2 className="mx-auto max-w-[22ch] text-[clamp(1.6rem,4vw,2.4rem)] font-bold leading-[1.08] tracking-[-0.03em]">
             Ready to post your first job?
           </h2>
@@ -535,7 +537,7 @@ export function EntrancePage() {
           <button
             type="button"
             onClick={openConnectModal}
-            className="mt-6 inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-white px-6 text-[14px] font-bold text-[var(--color-navy)] transition hover:bg-white/90"
+            className="mt-6 inline-flex min-h-[48px] items-center gap-2 accent-btn rounded-2xl px-7 text-[14px]"
           >
             <IconWallet size={16} />
             Log in to get started
@@ -560,7 +562,7 @@ export function EntrancePage() {
                   href={s.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-[var(--color-navy)]"
+                  className="hover:text-white"
                   aria-label={s.label}
                 >
                   <s.Icon size={16} />
@@ -579,7 +581,7 @@ export function EntrancePage() {
                         <button
                           type="button"
                           onClick={openConnectModal}
-                          className="text-[13px] text-[var(--color-muted)] hover:text-[var(--color-navy)]"
+                          className="text-[13px] text-[var(--color-muted)] hover:text-white"
                         >
                           {l.label}
                         </button>
@@ -587,7 +589,7 @@ export function EntrancePage() {
                         <a
                           href={"href" in l ? l.href : undefined}
                           {...("href" in l && isHttp(l.href) ? { target: "_blank", rel: "noreferrer" } : {})}
-                          className="text-[13px] text-[var(--color-muted)] hover:text-[var(--color-navy)]"
+                          className="text-[13px] text-[var(--color-muted)] hover:text-white"
                         >
                           {l.label}
                         </a>
@@ -614,7 +616,7 @@ function HeroCtas({ className, onConnect }: { className?: string; onConnect?: ()
         <button
           type="button"
           onClick={onConnect}
-          className="inline-flex w-full min-w-0 items-center justify-center gap-2 rounded-xl bg-[var(--color-navy)] px-4 py-3 text-[13px] font-bold text-white shadow-[0_16px_32px_-14px_rgba(18,45,69,0.55)] hover:bg-[var(--color-accent)] sm:min-w-[200px] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[15px]"
+          className="inline-flex w-full min-w-0 items-center justify-center gap-2 accent-btn rounded-xl px-4 py-3 text-[13px] sm:min-w-[200px] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[15px]"
         >
           <IconWallet size={16} />
           Connect Wallet
@@ -626,7 +628,7 @@ function HeroCtas({ className, onConnect }: { className?: string; onConnect?: ()
           href={REPO}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex w-full min-w-0 items-center justify-center gap-2 rounded-xl border border-[var(--color-navy)]/25 px-4 py-3 text-[13px] font-semibold text-[var(--color-text)] hover:bg-[var(--color-navy)]/[0.05] sm:min-w-[200px] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[15px]"
+          className="inline-flex w-full min-w-0 items-center justify-center gap-2 rounded-xl border border-[rgba(196,181,253,0.4)] px-4 py-3 text-[13px] font-semibold text-[var(--color-text)] hover:bg-white/[0.06] sm:min-w-[200px] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[15px]"
         >
           <IconBook size={15} />
           Learn How It Works
@@ -648,9 +650,9 @@ function DashboardPreview() {
 
   return (
     <div className="entrance-preview w-full overflow-hidden rounded-2xl p-[2px]">
-      <div className="overflow-hidden rounded-[14px] bg-white">
+      <div className="overflow-hidden rounded-[14px] bg-[#0c0924]">
         <div className="flex min-h-[280px] sm:h-[min(48vh,440px)] sm:min-h-[360px]">
-          <aside className="hidden w-[148px] shrink-0 flex-col gap-0.5 border-r border-[var(--color-line)] bg-[#f8f5ee] p-3 sm:flex">
+          <aside className="hidden w-[148px] shrink-0 flex-col gap-0.5 border-r border-[var(--color-line)] bg-white/[0.05] p-3 sm:flex">
             <div className="mb-2.5 flex items-center gap-1.5 px-1.5 py-1">
               <IconLogoMark size={18} />
               <span className="text-[11px] font-bold">Bonded</span>
@@ -683,7 +685,7 @@ function DashboardPreview() {
             </div>
             <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {STATS.map((c) => (
-                <div key={c.label} className="rounded-xl border border-[var(--color-line)] bg-[#f8f5ee] px-2 py-2">
+                <div key={c.label} className="rounded-xl border border-[var(--color-line)] bg-white/[0.05] px-2 py-2">
                   <span className={`mb-1.5 grid h-6 w-6 place-items-center rounded-full ${c.tone}`}>
                     <c.Icon size={11} />
                   </span>
@@ -699,7 +701,7 @@ function DashboardPreview() {
             </div>
 
             <div className="grid gap-2.5 sm:h-[calc(100%-5.5rem)] sm:grid-cols-[1.15fr_1fr]">
-              <div className="rounded-xl border border-[var(--color-line)] bg-[#f8f5ee] p-2.5">
+              <div className="rounded-xl border border-[var(--color-line)] bg-white/[0.05] p-2.5">
                 <div className="mb-2 text-[11px] font-semibold">Recent Activity</div>
                 <ul className="space-y-2">
                   {PREVIEW_ACTIVITY.slice(0, 4).map((a) => (
@@ -714,14 +716,14 @@ function DashboardPreview() {
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-[var(--color-line)] bg-[#f8f5ee] p-2.5">
+              <div className="rounded-xl border border-[var(--color-line)] bg-white/[0.05] p-2.5">
                 <div className="mb-2 text-[11px] font-semibold">Job Status</div>
                 <div className="flex items-center gap-3">
                   <div
                     className="relative h-[72px] w-[72px] shrink-0 rounded-full sm:h-[88px] sm:w-[88px]"
                     style={{ background: `conic-gradient(${stops})` }}
                   >
-                    <div className="absolute inset-[20%] grid place-items-center rounded-full bg-[#f8f5ee]">
+                    <div className="absolute inset-[20%] grid place-items-center rounded-full bg-[#14102e]">
                       <div className="text-center">
                         <div className="text-[14px] font-bold leading-none sm:text-[15px]">{totalJobs}</div>
                         <div className="text-[8px] text-[var(--color-muted)]">Total</div>

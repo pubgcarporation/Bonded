@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ConnectButton } from "@/components/wallet/ConnectButton";
+import { IconLogoMark } from "@/components/ui/Icons";
 import { useScrollHide } from "@/hooks/useScrollHide";
 
 export function TopHeader({
@@ -35,6 +36,8 @@ export function TopHeader({
         }`}
       >
         <div className="flex flex-wrap items-start justify-between gap-2 md:gap-3">
+          <div className="flex min-w-0 flex-1 items-start gap-2.5">
+          <IconLogoMark size={34} className="mt-0.5 shrink-0 md:hidden" />
           <div className="min-w-0 flex-1">
             <h1 className="font-[family-name:var(--font-display)] text-lg font-bold tracking-tight md:text-2xl">
               {title}
@@ -44,6 +47,7 @@ export function TopHeader({
                 {subtitle}
               </p>
             )}
+          </div>
           </div>
           <div className="flex max-w-full flex-wrap items-center justify-end gap-1.5 md:gap-2">
             {actions}

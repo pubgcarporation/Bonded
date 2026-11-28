@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="bd-bg" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1a78c4"/>
-      <stop offset="1" stop-color="#0c2033"/>
+    <linearGradient id="bd-a" x1="14" y1="8" x2="50" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e4dcff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="bd-b" x1="14" y1="30" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#6d28d9"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bd-bg)"/>
-  <path d="M19 13.5h13a9.25 9.25 0 0 1 0 18.5H19Z" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M19 32h16.5a10.25 10.25 0 0 1 0 20.5H19Z" stroke="#7fe3d4" stroke-width="5" stroke-linejoin="round"/>
+  <g transform="translate(5 0) skewX(-7)">
+    <path d="M18 10h14a10 10 0 0 1 0 20H18Z" stroke="url(#bd-a)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M18 29.5h17.5a11 11 0 0 1 0 22H18Z" stroke="#07060f" stroke-width="12.5" stroke-linejoin="round"/>
+    <path d="M18 29.5h17.5a11 11 0 0 1 0 22H18Z" stroke="url(#bd-b)" stroke-width="7" stroke-linejoin="round"/>
+  </g>
 </svg>

@@ -4,6 +4,7 @@ import { useAccount } from "wagmi";
 import { ServiceGate } from "@/components/layout/ServiceUnreachable";
 import { TopHeader } from "@/components/layout/TopHeader";
 import { JobCard, JobListSkeleton } from "@/components/jobs/JobCard";
+import { HeroArt } from "@/components/ui/HeroArt";
 import { RecentActivity } from "@/components/dashboard/RecentActivity";
 import { JobStatusChart } from "@/components/dashboard/JobStatusChart";
 import {
@@ -12,6 +13,7 @@ import {
   IconArrowRight,
   IconCoin,
   IconPlus,
+  IconRobotHead,
   IconUsdc,
   IconUsers,
 } from "@/components/ui/Icons";
@@ -56,30 +58,35 @@ export function DashboardPage() {
   const metrics: {
     label: string;
     value: string;
+    to: string;
     Icon: ComponentType<{ size?: number; className?: string }>;
     tone: string;
   }[] = [
     {
       label: "Total Jobs",
       value: String(proto?.totalJobs ?? 0),
+      to: "/jobs",
       Icon: IconBriefcase,
-      tone: "text-[var(--color-accent)] bg-accent/15",
+      tone: "text-[var(--color-accent)] bg-accent/20",
     },
     {
       label: "USDC Escrowed",
       value: formatUsdc(proto?.escrowed ?? 0n),
+      to: "/my-jobs",
       Icon: IconCoin,
       tone: "text-[var(--color-violet)] bg-violet/15",
     },
     {
       label: "Active Agents",
       value: String(proto?.activeAgents ?? 0),
+      to: "/agents",
       Icon: IconUsers,
       tone: "text-[var(--color-blue)] bg-blue/15",
     },
     {
       label: "Total Settlements",
       value: String(proto?.settlements ?? 0),
+      to: "/my-activity",
       Icon: IconCheckCircle,
       tone: "text-[var(--color-orange)] bg-orange/15",
     },
@@ -102,52 +109,50 @@ export function DashboardPage() {
       />
 
       <ServiceGate>
-      <section className="hero-card fade-up mb-2 overflow-hidden rounded-xl p-4 md:mb-4 md:rounded-2xl md:p-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="min-w-0">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/80">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              Live on Arc Testnet
-            </div>
-            <h2 className="mt-3 max-w-[22ch] text-[1.6rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.1rem]">
-              Post work. Bond it. Settle onchain.
-            </h2>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Link
-                to="/jobs/new"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-white px-4 text-[13px] font-bold text-[var(--color-navy)] transition hover:bg-white/90"
-              >
-                Create a job
-                <IconPlus size={14} />
-              </Link>
-              <Link
-                to="/jobs"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/25 px-4 text-[13px] font-semibold text-white transition hover:bg-white/10"
-              >
-                Browse jobs
-                <IconArrowRight size={13} />
-              </Link>
-              <Link
-                to="/agents"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/25 px-4 text-[13px] font-semibold text-white transition hover:bg-white/10"
-              >
-                Become an evaluator
-              </Link>
-            </div>
+      <section className="hero-card fade-up mb-3 overflow-hidden rounded-3xl p-5 md:mb-4 md:p-8">
+        <HeroArt className="pointer-events-none absolute -right-2 top-3 h-[132px] w-[170px] md:right-8 md:top-6 md:h-[210px] md:w-[270px]" />
+        <div className="relative">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/80">
+            <span className="h-2 w-2 rounded-full bg-[var(--color-success)] shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
+            Live on Arc Testnet
           </div>
-          <div className="shrink-0 md:text-right">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-white/60">
-              Total value locked
-            </div>
+          <h2 className="mt-4 max-w-[14ch] text-[1.9rem] font-bold leading-[1.1] tracking-[-0.03em] md:max-w-[20ch] md:text-[2.6rem]">
+            Post work. <span className="glow-text">Bond</span> it. Settle onchain.
+          </h2>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <Link
+              to="/jobs/new"
+              className="accent-btn inline-flex min-h-[48px] items-center gap-2 rounded-2xl px-6 text-[14px]"
+            >
+              Create a job
+              <IconPlus size={15} />
+            </Link>
+            <Link
+              to="/jobs"
+              className="ghost-btn inline-flex min-h-[48px] items-center gap-2 rounded-2xl px-5 text-[14px] font-semibold"
+            >
+              Browse jobs
+              <IconArrowRight size={14} />
+            </Link>
+            <Link
+              to="/agents"
+              className="ghost-btn inline-flex min-h-[48px] items-center gap-2 rounded-2xl px-5 text-[14px] font-semibold"
+            >
+              <IconRobotHead size={15} />
+              Become an evaluator
+            </Link>
+          </div>
+          <div className="mt-6 border-t border-white/10 pt-4">
+            <div className="kicker !text-white/60">Total value locked</div>
             {statsPending ? (
-              <div className="shimmer mt-1 h-9 w-40 rounded-lg md:ml-auto" />
+              <div className="shimmer mt-2 h-10 w-40 rounded-lg" />
             ) : (
-              <div className="mt-0.5 flex items-center gap-2 text-[2rem] font-bold tabular-nums leading-none tracking-tight md:justify-end md:text-[2.6rem]">
+              <div className="mt-1 flex items-center gap-2.5 text-[2.6rem] font-bold tabular-nums leading-none tracking-tight md:text-[3.2rem]">
                 {formatUsdc(proto?.tvl ?? 0n)}
-                <IconUsdc size={26} />
+                <IconUsdc size={34} />
               </div>
             )}
-            <div className="mt-1 text-[11px] text-white/60">Escrow + agent stake + provider bonds</div>
+            <div className="mt-1.5 text-[12px] text-white/60">Escrow + agent stake + provider bonds</div>
           </div>
         </div>
       </section>
@@ -157,15 +162,16 @@ export function DashboardPage() {
         aria-busy={statsPending || undefined}
       >
         {metrics.map((m, i) => (
-          <div
+          <Link
             key={m.label}
-            className="panel panel-hover fade-up flex items-center gap-2 rounded-lg px-2 py-2 md:gap-3 md:rounded-xl md:px-3 md:py-3"
+            to={m.to}
+            className="panel panel-hover fade-up flex items-center gap-2.5 rounded-2xl px-2.5 py-3 md:gap-3 md:px-4 md:py-4"
             style={{ animationDelay: `${i * 60}ms` }}
           >
-            <span className={`icon-chip h-8 w-8 shrink-0 md:h-9 md:w-9 ${m.tone}`}>
-              <m.Icon size={15} />
+            <span className={`icon-chip h-10 w-10 shrink-0 md:h-11 md:w-11 ${m.tone}`}>
+              <m.Icon size={17} />
             </span>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="kicker truncate !text-[10px]">{m.label}</div>
               {statsPending ? (
                 <div
@@ -173,12 +179,13 @@ export function DashboardPage() {
                   style={{ animationDelay: `${i * 70}ms` }}
                 />
               ) : (
-                <div className="truncate text-sm font-bold tracking-tight tabular-nums leading-tight md:text-lg">
+                <div className="truncate text-lg font-bold tracking-tight tabular-nums leading-tight md:text-2xl">
                   {m.value}
                 </div>
               )}
             </div>
-          </div>
+            <IconArrowRight size={14} className="shrink-0 text-[var(--color-muted)]" />
+          </Link>
         ))}
       </div>
 

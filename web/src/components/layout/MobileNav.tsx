@@ -24,26 +24,26 @@ const items: {
 export function MobileNav() {
   return (
     <nav
-      className="mobile-nav fixed inset-x-0 bottom-0 z-50 border-t border-[var(--color-line)] bg-[var(--color-panel)]/95 backdrop-blur-md md:hidden"
-      style={{ paddingBottom: "max(2px, env(safe-area-inset-bottom, 0px))" }}
+      className="mobile-nav fixed inset-x-3 z-50 rounded-[1.75rem] border border-[var(--color-line)] bg-[var(--color-panel)]/85 backdrop-blur-xl md:hidden"
+      style={{ bottom: "max(10px, env(safe-area-inset-bottom, 0px))" }}
     >
-      <div className="flex items-stretch gap-0.5 px-1 py-1">
+      <div className="flex items-stretch gap-1 p-1.5">
         {items.map(({ to, label, end, Icon }) => (
           <NavLink
             key={to}
             to={to}
             end={end}
             className={({ isActive }) =>
-              `flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-lg px-0.5 py-1.5 text-[10px] font-semibold leading-none ${
+              `flex min-h-[52px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-0.5 py-1.5 text-[10px] font-semibold leading-none transition ${
                 isActive
-                  ? "bg-accent/10 text-[var(--color-accent)]"
+                  ? "bg-[linear-gradient(180deg,rgba(124,58,237,0.55),rgba(91,33,182,0.45))] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
                   : "text-[var(--color-muted)]"
               }`
             }
           >
             {({ isActive }) => (
               <>
-                <Icon size={18} className={isActive ? "text-[var(--color-accent)]" : "opacity-75"} />
+                <Icon size={18} className={isActive ? "text-white" : "opacity-75"} />
                 <span className="truncate">{label}</span>
               </>
             )}

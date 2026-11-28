@@ -841,7 +841,7 @@ export function JobDetailPage() {
                     <span
                       className={`mt-0.5 grid h-4 w-4 place-items-center rounded-full text-[9px] font-bold ${
                         step.state === "done"
-                          ? "bg-[var(--color-accent)] text-white"
+                          ? "bg-[var(--color-accent-strong)] text-white"
                           : step.state === "missed"
                             ? "bg-danger/20 text-[var(--color-danger)]"
                             : step.state === "current"

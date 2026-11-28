@@ -1257,7 +1257,7 @@ function StakeDonut({
             background:
               stake === 0n
                 ? "var(--color-line)"
-                : `conic-gradient(#1061a6 0% ${availPct}%, #6b4fb8 ${availPct}% 100%)`,
+                : `conic-gradient(#a78bfa 0% ${availPct}%, #e879f9 ${availPct}% 100%)`,
           }}
         >
           <div className="absolute inset-[22%] grid place-items-center rounded-full bg-[var(--color-panel)]">
@@ -1269,8 +1269,8 @@ function StakeDonut({
         </div>
         <div className="min-w-0 flex-1">
           <ul className="space-y-2 text-xs">
-            <LegendDot color="#1061a6" label="Available" value={`${formatUsdc(available)} · ${availPct.toFixed(1)}%`} />
-            <LegendDot color="#6b4fb8" label="Locked" value={`${formatUsdc(lockedAmt)} · ${lockedPct.toFixed(1)}%`} />
+            <LegendDot color="#a78bfa" label="Available" value={`${formatUsdc(available)} · ${availPct.toFixed(1)}%`} />
+            <LegendDot color="#e879f9" label="Locked" value={`${formatUsdc(lockedAmt)} · ${lockedPct.toFixed(1)}%`} />
             {slice.map((l) => (
               <li key={String(l.jobId)} className="flex items-baseline justify-between gap-2 text-[11px]">
                 <span className="min-w-0 truncate text-[var(--color-text)]">

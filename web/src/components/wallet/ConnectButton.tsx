@@ -103,7 +103,7 @@ function AccountMenu({ placement }: { placement: "down" | "up" }) {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className={`${BASE} border border-[var(--color-line)] bg-white text-[var(--color-text)] shadow-sm hover:bg-[var(--color-panel-2)]`}
+        className={`${BASE} border border-[var(--color-line)] bg-white/[0.06] text-[var(--color-text)] backdrop-blur hover:bg-white/[0.1]`}
       >
         <span className="h-2 w-2 rounded-full bg-success" />
         <span className="tabular-nums">{address ? shortAddr(address) : "Connected"}</span>
@@ -113,7 +113,7 @@ function AccountMenu({ placement }: { placement: "down" | "up" }) {
       {open && (
         <div
           role="menu"
-          className={`absolute z-[60] w-[280px] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--color-line)] bg-white p-3 shadow-[0_18px_44px_-16px_rgba(18,45,69,0.35)] ${
+          className={`absolute z-[60] w-[280px] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--color-line)] bg-[var(--color-panel)] p-3 shadow-[0_18px_44px_-16px_rgba(18,45,69,0.35)] ${
             placement === "up" ? "bottom-full left-0 mb-2" : "right-0 top-full mt-2"
           }`}
         >
@@ -148,7 +148,7 @@ function AccountMenu({ placement }: { placement: "down" | "up" }) {
                 type="button"
                 onClick={() => void onCopy()}
                 aria-label="Copy wallet address"
-                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-[var(--color-line)] bg-white px-2 text-[11px] font-semibold hover:bg-navy/5"
+                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-[var(--color-line)] bg-[var(--color-panel)] px-2 text-[11px] font-semibold hover:bg-navy/5"
               >
                 <CopyIcon done={copied} />
                 {copied ? "Copied" : "Copy"}
@@ -204,7 +204,7 @@ export function ConnectButton({
 
   if (!ready) {
     return (
-      <button type="button" disabled className={`${BASE} bg-[var(--color-navy)] text-white`}>
+      <button type="button" disabled className={`${BASE} accent-btn`}>
         Loading…
       </button>
     );
@@ -215,7 +215,7 @@ export function ConnectButton({
       <button
         type="button"
         onClick={() => login()}
-        className={`${BASE} bg-[var(--color-navy)] text-white`}
+        className={`${BASE} accent-btn`}
       >
         {label}
       </button>

@@ -61,7 +61,7 @@ createRoot(document.getElementById("root")!).render(
           loginMethods: ["email", "google", "wallet"],
           defaultChain: arcTestnet,
           supportedChains: [arcTestnet],
-          appearance: { theme: "light", accentColor: "#122d45" },
+          appearance: { theme: "dark", accentColor: "#8b5cf6" },
           embeddedWallets: { ethereum: { createOnLogin: "users-without-wallets" } },
         }}
       >

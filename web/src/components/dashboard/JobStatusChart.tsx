@@ -12,13 +12,13 @@ import {
 import { JobStatus } from "@/types/job";
 
 const palette: Record<string, string> = {
-  Posted: "#2f6db5",
-  "Agent Pending": "#6b4fb8",
-  Open: "#1a8047",
-  Claimed: "#b45f06",
-  Submitted: "#0e7c86",
-  Completed: "#122d45",
-  Other: "#8a8795",
+  Posted: "#a78bfa",
+  "Agent Pending": "#e879f9",
+  Open: "#34d399",
+  Claimed: "#fbbf24",
+  Submitted: "#22d3ee",
+  Completed: "#818cf8",
+  Other: "#6b6890",
 };
 
 const primary = [

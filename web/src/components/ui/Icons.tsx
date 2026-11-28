@@ -287,14 +287,20 @@ export function IconLogoMark({ className = "", size = 32 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden>
       <defs>
-        <linearGradient id="bd-logo-bg" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#1a78c4" />
-          <stop offset="1" stopColor="#0c2033" />
+        <linearGradient id="bd-mk-a" x1="14" y1="8" x2="50" y2="34" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#e4dcff" />
+          <stop offset="1" stopColor="#a78bfa" />
+        </linearGradient>
+        <linearGradient id="bd-mk-b" x1="14" y1="30" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#a78bfa" />
+          <stop offset="1" stopColor="#6d28d9" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="16" fill="url(#bd-logo-bg)" />
-      <path d="M19 13.5h13a9.25 9.25 0 0 1 0 18.5H19Z" stroke="#fff" strokeWidth="5" strokeLinejoin="round" />
-      <path d="M19 32h16.5a10.25 10.25 0 0 1 0 20.5H19Z" stroke="#7fe3d4" strokeWidth="5" strokeLinejoin="round" />
+      <g transform="translate(5 0) skewX(-7)">
+        <path d="M18 10h14a10 10 0 0 1 0 20H18Z" stroke="url(#bd-mk-a)" strokeWidth="7" strokeLinejoin="round" />
+        <path d="M18 29.5h17.5a11 11 0 0 1 0 22H18Z" stroke="#07060f" strokeWidth="12.5" strokeLinejoin="round" />
+        <path d="M18 29.5h17.5a11 11 0 0 1 0 22H18Z" stroke="url(#bd-mk-b)" strokeWidth="7" strokeLinejoin="round" />
+      </g>
     </svg>
   );
 }
@@ -337,15 +343,15 @@ export function TvlSparkline({
     <svg viewBox={`0 0 ${W} ${H}`} className={className} aria-hidden preserveAspectRatio="none">
       <defs>
         <linearGradient id="tvl-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#1061a6" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#1061a6" stopOpacity="0" />
+          <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#a78bfa" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path d={area} fill="url(#tvl-fill)" />
       <path
         d={line}
         fill="none"
-        stroke="#1061a6"
+        stroke="#a78bfa"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
