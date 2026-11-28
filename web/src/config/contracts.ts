@@ -7,9 +7,16 @@ import {
   identityRegistryAbi,
 } from "@/abi";
 
-function addr(key: string): Address {
-  const v = import.meta.env[key] as string | undefined;
-  if (!v) throw new Error(`Missing ${key}`);
+// Defaults are the Arc Testnet deployment, so the app still loads if a host
+// (e.g. Vercel) has no VITE_* variables set. Env vars override them.
+const DEFAULTS = {
+  VITE_BONDED_ADDRESS: "0x28060e8Bf2b28Ce690d240a30B6B2d01a2D46DA0",
+  VITE_EVALUATOR_STAKE_ADDRESS: "0x47CB03Ea53342785C584969732630dB7fd19f81a",
+  VITE_PROVIDER_BOND_ADDRESS: "0x9DA38d3f80B2fa714A9772bF8aEbA30Ea5908FC6",
+} as const;
+
+function addr(key: keyof typeof DEFAULTS): Address {
+  const v = (import.meta.env[key] as string | undefined) || DEFAULTS[key];
   return v as Address;
 }
 

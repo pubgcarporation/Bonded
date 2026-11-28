@@ -1,4 +1,4 @@
-import { StrictMode } from "react";
+import { Component, StrictMode, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PrivyProvider } from "@privy-io/react-auth";
@@ -20,6 +20,24 @@ const queryClient = new QueryClient({
   },
 });
 
+class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  render() {
+    if (!this.state.error) return this.props.children;
+    return (
+      <div className="grid min-h-dvh place-items-center bg-[var(--color-ink)] p-6 text-center text-sm text-[var(--color-muted)]">
+        <div className="max-w-md space-y-2">
+          <p className="font-semibold text-[var(--color-text)]">Bonded failed to load</p>
+          <p className="break-words">{this.state.error.message}</p>
+        </div>
+      </div>
+    );
+  }
+}
+
 const privyAppId = import.meta.env.VITE_PRIVY_APP_ID;
 
 function MissingPrivyId() {
@@ -35,6 +53,7 @@ function MissingPrivyId() {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
+    <ErrorBoundary>
     {privyAppId ? (
       <PrivyProvider
         appId={privyAppId}
@@ -55,5 +74,6 @@ createRoot(document.getElementById("root")!).render(
     ) : (
       <MissingPrivyId />
     )}
+    </ErrorBoundary>
   </StrictMode>,
 );
