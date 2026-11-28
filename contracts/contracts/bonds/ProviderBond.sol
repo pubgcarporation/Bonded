@@ -12,19 +12,31 @@ contract ProviderBond is IProviderBond {
 
     mapping(uint256 => uint256) public bondOf;
     mapping(uint256 => bool) public locked;
+    mapping(address => uint256) public credits;
+    uint256 private _lock = 1;
 
     event CoreSet(address indexed core);
     event BondLocked(uint256 indexed jobId, address indexed provider, uint256 amount);
     event BondReleased(uint256 indexed jobId, address indexed to, uint256 amount);
+    event CreditAdded(address indexed recipient, uint256 amount);
 
     error NotCore();
     error NotOwner();
     error CoreAlreadySet();
-    error AlreadyLocked();
+    error AlreadyLocked(uint256 jobId);
+    error Reentrant();
+    error ZeroCredit();
     error NotLocked();
     error TransferFailed();
     error ZeroAddress();
     error InvalidBondBP();
+
+    modifier nonReentrant() {
+        if (_lock == 2) revert Reentrant();
+        _lock = 2;
+        _;
+        _lock = 1;
+    }
 
     modifier onlyCore() {
         if (msg.sender != core) revert NotCore();
@@ -52,7 +64,7 @@ contract ProviderBond is IProviderBond {
     }
 
     function lock(uint256 jobId, address provider, uint256 budget) external onlyCore returns (uint256 amount) {
-        if (locked[jobId]) revert AlreadyLocked();
+        if (locked[jobId]) revert AlreadyLocked(jobId);
         amount = bondRequired(budget);
         locked[jobId] = true;
         if (amount != 0) {
@@ -62,12 +74,38 @@ contract ProviderBond is IProviderBond {
         emit BondLocked(jobId, provider, amount);
     }
 
-    function release(uint256 jobId, address to) external onlyCore returns (uint256 amount) {
+    function release(uint256 jobId, address to) external onlyCore nonReentrant returns (uint256 amount) {
         if (!locked[jobId]) revert NotLocked();
         amount = bondOf[jobId];
         delete bondOf[jobId];
         delete locked[jobId];
-        if (amount != 0 && !usdc.transfer(to, amount)) revert TransferFailed();
+        if (to == core) {
+            if (amount != 0) {
+                try usdc.transfer(to, amount) returns (bool success) {
+                    if (!success) revert TransferFailed();
+                } catch {
+                    revert TransferFailed();
+                }
+            }
+        } else {
+            _pay(to, amount);
+        }
         emit BondReleased(jobId, to, amount);
+    }
+
+    function claimCredit() external nonReentrant {
+        uint256 amount = credits[msg.sender];
+        if (amount == 0) revert ZeroCredit();
+        delete credits[msg.sender];
+        if (!usdc.transfer(msg.sender, amount)) revert TransferFailed();
+    }
+
+    function _pay(address to, uint256 amount) internal {
+        if (amount == 0) return;
+        try usdc.transfer(to, amount) returns (bool success) {
+            if (success) return;
+        } catch {}
+        credits[to] += amount;
+        emit CreditAdded(to, amount);
     }
 }

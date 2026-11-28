@@ -6,6 +6,7 @@ import {IIdentityRegistry, IReputationRegistry} from "../interfaces/IERC8004.sol
 import {IEvaluatorStake, IBondedHook} from "../interfaces/IBonds.sol";
 
 contract EvaluatorStake is IEvaluatorStake {
+    uint256 public constant MAX_ACTIVE_JOBS = 50;
     uint64 internal constant IN_FLIGHT = type(uint64).max;
     uint64 internal constant MIN_EXPIRY = 1 hours;
     uint64 internal constant MAX_EXPIRY = 30 days;
@@ -39,6 +40,7 @@ contract EvaluatorStake is IEvaluatorStake {
     address public core;
 
     mapping(uint256 => Agent) public agents;
+    mapping(address => uint256) public credits;
     mapping(uint256 => mapping(uint256 => uint256)) public snapshotOf;
     mapping(uint256 => mapping(uint256 => uint64)) public unlockAt;
     mapping(uint256 => uint256[]) private _lockJobs;
@@ -54,6 +56,7 @@ contract EvaluatorStake is IEvaluatorStake {
     event PendingSlash(uint256 indexed agentId, uint256 amount);
     event Rated(uint256 indexed agentId, uint16 scoreTenths);
     event Slashed(uint256 indexed agentId, address indexed owner_, uint256 amount);
+    event CreditAdded(address indexed recipient, uint256 amount);
 
     error Reentrant();
     error NotCore();
@@ -63,7 +66,10 @@ contract EvaluatorStake is IEvaluatorStake {
     error AgentRetired();
     error AlreadyAssigned();
     error BelowMinStake();
-    error Understaked();
+    error Understaked(uint256 agentId, uint256 have, uint256 need);
+    error TooManyAssignments(uint256 agentId, uint256 max);
+    error ZeroMaxJobWeight();
+    error ZeroCredit();
     error Slashable();
     error StakeLocked();
     error BadScore();
@@ -75,7 +81,7 @@ contract EvaluatorStake is IEvaluatorStake {
     error BadScoreFloor();
     error ZeroMinStake();
     error ZeroRatingWindow();
-    error BadAgentId();
+    error ZeroStakeCoverage();
 
     modifier lock() {
         if (_lock == 2) revert Reentrant();
@@ -110,6 +116,8 @@ contract EvaluatorStake is IEvaluatorStake {
             revert ZeroAddress();
         }
         if (minStake_ == 0) revert ZeroMinStake();
+        if (maxJobWeight_ == 0) revert ZeroMaxJobWeight();
+        if (stakeCoverageBP_ == 0) revert ZeroStakeCoverage();
         if (scoreFloor_ > 10) revert BadScoreFloor();
         if (ratingWindow_ == 0) revert ZeroRatingWindow();
         usdc = IERC20(usdc_);
@@ -146,7 +154,6 @@ contract EvaluatorStake is IEvaluatorStake {
     }
 
     function stake(uint256 agentId, uint256 amount) external lock onlyAgentOwner(agentId) {
-        if (agentId == 0) revert BadAgentId();
         Agent storage a = agents[agentId];
         if (a.retired) revert AgentRetired();
         uint256 total = a.stake + amount;
@@ -177,8 +184,13 @@ contract EvaluatorStake is IEvaluatorStake {
 
     function onAssigned(uint256 agentId, uint256 jobId, uint256 budget) external onlyCore {
         if (_lockIndex[agentId][jobId] != 0) revert AlreadyAssigned();
+        _prune(agentId);
+        if (_lockJobs[agentId].length >= MAX_ACTIVE_JOBS) revert TooManyAssignments(agentId, MAX_ACTIVE_JOBS);
         uint256 need = (budget * stakeCoverageBP) / 10_000;
-        if (need == 0 || agents[agentId].stake < _locked(agentId) + need) revert Understaked();
+        uint256 totalNeed = _locked(agentId) + need;
+        if (need == 0 || agents[agentId].stake < totalNeed) {
+            revert Understaked(agentId, agents[agentId].stake, totalNeed);
+        }
         snapshotOf[agentId][jobId] = need;
         unlockAt[agentId][jobId] = IN_FLIGHT;
         _lockIndex[agentId][jobId] = _lockJobs[agentId].length + 1;
@@ -217,9 +229,7 @@ contract EvaluatorStake is IEvaluatorStake {
         if (effective > maxJobWeight) effective = maxJobWeight;
         a.ratingWeight += effective;
         a.ratingScore += uint256(scoreTenths) * effective;
-        unchecked {
-            ++a.ratingCount;
-        }
+        ++a.ratingCount;
         try reputation.giveFeedback(agentId, int128(uint128(scoreTenths)), 1, TAG, "", "", "", bytes32(0)) {} catch {}
         emit Rated(agentId, scoreTenths);
         if (_slashable(a)) {
@@ -249,6 +259,17 @@ contract EvaluatorStake is IEvaluatorStake {
         Agent storage a = agents[agentId];
         return !a.retired && a.stake >= minStake && !a.offline && !a.pendingSlash && a.maxExpiry != 0
             && a.maxBudget != 0;
+    }
+
+    function isRetired(uint256 agentId) external view returns (bool) {
+        return agents[agentId].retired;
+    }
+
+    function claimCredit() external lock {
+        uint256 amount = credits[msg.sender];
+        if (amount == 0) revert ZeroCredit();
+        delete credits[msg.sender];
+        if (!usdc.transfer(msg.sender, amount)) revert TransferFailed();
     }
 
     function scoreOf(uint256 agentId) external view returns (uint256) {
@@ -322,9 +343,13 @@ contract EvaluatorStake is IEvaluatorStake {
     }
 
     function _cancelOpenJobs(uint256 agentId) internal {
-        uint256[] memory cancelled = IBondedHook(core).cancelOpenJobs(agentId);
+        (uint256[] memory cancelled, uint256[] memory removedPending) = IBondedHook(core).cancelOpenJobs(agentId);
         for (uint256 i; i < cancelled.length; ++i) {
             uint256 jobId = cancelled[i];
+            if (_lockIndex[agentId][jobId] != 0) _removeAt(agentId, _lockIndex[agentId][jobId] - 1);
+        }
+        for (uint256 i; i < removedPending.length; ++i) {
+            uint256 jobId = removedPending[i];
             if (_lockIndex[agentId][jobId] != 0) _removeAt(agentId, _lockIndex[agentId][jobId] - 1);
         }
     }
@@ -346,8 +371,17 @@ contract EvaluatorStake is IEvaluatorStake {
         uint256[] storage jobs = _lockJobs[agentId];
         while (jobs.length != 0) _removeAt(agentId, jobs.length - 1);
 
-        if (amount != 0 && !usdc.transfer(treasury, amount)) revert TransferFailed();
-        if (free != 0 && !usdc.transfer(payee, free)) revert TransferFailed();
+        _pay(treasury, amount);
+        _pay(payee, free);
         emit Slashed(agentId, payee, amount);
+    }
+
+    function _pay(address to, uint256 amount) internal {
+        if (amount == 0) return;
+        try usdc.transfer(to, amount) returns (bool success) {
+            if (success) return;
+        } catch {}
+        credits[to] += amount;
+        emit CreditAdded(to, amount);
     }
 }

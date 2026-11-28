@@ -21,6 +21,8 @@ contract Bonded {
         string submission;
     }
 
+    uint256 internal constant MAX_APPLICANTS = 20;
+    uint256 internal constant NO_KEEP = type(uint256).max;
     uint16 internal constant CANCEL_FEE_BP = 100;
     uint64 internal constant RESOLVE_WINDOW = 7 days;
     uint64 internal constant MIN_JOB_EXPIRY = 1 hours;
@@ -35,6 +37,7 @@ contract Bonded {
     mapping(uint256 => Job) public jobs;
     uint256 public jobCount;
     mapping(uint256 => bool) public rated;
+    mapping(address => uint256) public credits;
     mapping(uint256 => uint256[]) private _applicants;
     mapping(uint256 => uint256[]) private _agentJobs;
     mapping(uint256 => mapping(uint256 => uint256)) private _agentJobIdx;
@@ -51,12 +54,14 @@ contract Bonded {
     event JobExpired(uint256 indexed jobId);
     event JobCancelled(uint256 indexed jobId, uint256 evaluatorFee);
     event EvaluatorRated(uint256 indexed jobId, uint256 indexed agentId, uint16 scoreTenths);
+    event CreditAdded(address indexed recipient, uint256 amount);
 
     error Reentrant();
     error EvaluatorInactive();
     error BadExpiry();
     error ExpiryTooLong();
-    error BudgetTooHigh();
+    error BudgetTooHigh(uint256 budget, uint256 max);
+    error ZeroCredit();
     error ZeroBudget();
     error WrongStatus();
     error NotAuthorized();
@@ -71,6 +76,7 @@ contract Bonded {
     error InvalidFeeBP();
     error BadScore();
     error OwnerApplied();
+    error TooManyApplicants(uint256 jobId, uint256 max);
 
     modifier lock() {
         if (_lock == 2) revert Reentrant();
@@ -119,9 +125,11 @@ contract Bonded {
         _live(job);
         if (msg.sender == job.client || evaluatorStake.agentOwner(agentId) != msg.sender) revert NotAuthorized();
         uint256[] storage apps = _applicants[jobId];
+        if (apps.length >= MAX_APPLICANTS) revert TooManyApplicants(jobId, MAX_APPLICANTS);
         for (uint256 i; i < apps.length; ++i) if (_owner(apps[i]) == msg.sender) revert OwnerApplied();
         if (!evaluatorStake.isActive(agentId)) revert EvaluatorInactive();
-        if (job.budget > evaluatorStake.maxBudget(agentId)) revert BudgetTooHigh();
+        uint256 max = evaluatorStake.maxBudget(agentId);
+        if (job.budget > max) revert BudgetTooHigh(job.budget, max);
         if (job.expiredAt > uint64(block.timestamp) + evaluatorStake.maxExpiryDuration(agentId)) revert ExpiryTooLong();
         evaluatorStake.onAssigned(agentId, jobId, job.budget);
         apps.push(agentId);
@@ -161,7 +169,7 @@ contract Bonded {
         job.status = Status.Cancelled;
         uint256 fee;
         if (s == Status.AgentPending) {
-            _purge(jobId, 0);
+            _purge(jobId, NO_KEEP);
         } else if (s == Status.Open) {
             _release(job.agentId, jobId);
             fee = (job.budget * CANCEL_FEE_BP) / 10_000;
@@ -171,7 +179,10 @@ contract Bonded {
         emit JobCancelled(jobId, fee);
     }
 
-    function cancelOpenJobs(uint256 agentId) external returns (uint256[] memory cancelled) {
+    function cancelOpenJobs(uint256 agentId)
+        external
+        returns (uint256[] memory cancelled, uint256[] memory removedPending)
+    {
         if (msg.sender != address(evaluatorStake)) revert NotAuthorized();
         bool acquired = _lock == 1;
         if (acquired) _lock = 2;
@@ -179,7 +190,9 @@ contract Bonded {
 
         uint256[] storage list = _agentJobs[agentId];
         cancelled = new uint256[](list.length);
+        removedPending = new uint256[](list.length);
         uint256 n;
+        uint256 p;
         while (list.length != 0) {
             uint256 jobId = list[list.length - 1];
             Job storage job = jobs[jobId];
@@ -187,7 +200,7 @@ contract Bonded {
             Status s = job.status;
             if (s == Status.AgentPending) {
                 if (_remove(jobId, agentId)) {
-                    evaluatorStake.clearJob(agentId, jobId);
+                    removedPending[p++] = jobId;
                     emit AgentRejected(jobId, agentId);
                     if (_applicants[jobId].length == 0) job.status = Status.Posted;
                 }
@@ -200,7 +213,10 @@ contract Bonded {
             if (job.provider != address(0)) providerBond.release(jobId, job.provider);
             emit JobCancelled(jobId, 0);
         }
-        assembly { mstore(cancelled, n) }
+        assembly {
+            mstore(cancelled, n)
+            mstore(removedPending, p)
+        }
         if (acquired) _lock = 1;
     }
 
@@ -220,7 +236,6 @@ contract Bonded {
         Job storage job = jobs[jobId];
         if (job.status != Status.Claimed) revert WrongStatus();
         _live(job);
-        if (!evaluatorStake.isActive(job.agentId)) revert EvaluatorInactive();
         if (msg.sender != job.provider) revert NotAuthorized();
         if (bytes(submission).length == 0) revert EmptySubmission();
         job.submission = submission;
@@ -264,15 +279,15 @@ contract Bonded {
 
         if (prior == Status.Submitted) {
             rated[jobId] = true;
-            evaluatorStake.clearJob(job.agentId, jobId);
             evaluatorStake.applyRating(job.agentId, GHOST_SCORE_TENTHS, job.budget);
+            evaluatorStake.clearJob(job.agentId, jobId);
             emit EvaluatorRated(jobId, job.agentId, GHOST_SCORE_TENTHS);
             uint256 toProvider = (job.budget * 2000) / 10_000;
             _pay(job.provider, toProvider);
             _pay(job.client, job.budget - toProvider);
             providerBond.release(jobId, job.provider);
         } else {
-            if (prior == Status.AgentPending) _purge(jobId, 0);
+            if (prior == Status.AgentPending) _purge(jobId, NO_KEEP);
             else if (prior != Status.Posted) _release(job.agentId, jobId);
             _pay(job.client, job.budget);
             if (prior == Status.Claimed) _bondBp(jobId, job.client, 7000, _owner(job.agentId));
@@ -284,7 +299,7 @@ contract Bonded {
         Job storage job = jobs[jobId];
         if (msg.sender != job.client) revert NotAuthorized();
         if (job.status != Status.Completed && job.status != Status.Rejected) revert WrongStatus();
-        if (block.timestamp > job.resolvedAt + evaluatorStake.ratingWindow()) revert RatingWindowClosed();
+        if (block.timestamp >= job.resolvedAt + evaluatorStake.ratingWindow()) revert RatingWindowClosed();
         if (rated[jobId]) revert AlreadyRated();
         if (score > 10) revert BadScore();
         rated[jobId] = true;
@@ -297,7 +312,7 @@ contract Bonded {
         job = jobs[jobId];
         if (job.status != Status.Submitted) revert WrongStatus();
         if (msg.sender != _owner(job.agentId)) revert NotAuthorized();
-        if (!evaluatorStake.isActive(job.agentId)) revert EvaluatorInactive();
+        if (evaluatorStake.isRetired(job.agentId)) revert EvaluatorInactive();
         if (block.timestamp > job.submittedAt + RESOLVE_WINDOW) revert ResolveWindowClosed();
         job.resolvedAt = uint64(block.timestamp);
         evaluatorStake.onResolved(job.agentId, jobId);
@@ -393,7 +408,19 @@ contract Bonded {
         if (!usdc.transfer(to, amount)) revert TransferFailed();
     }
 
+    function claimCredit() external lock {
+        uint256 amount = credits[msg.sender];
+        if (amount == 0) revert ZeroCredit();
+        delete credits[msg.sender];
+        _push(msg.sender, amount);
+    }
+
     function _pay(address to, uint256 amount) internal {
-        if (amount != 0) _push(to, amount);
+        if (amount == 0) return;
+        try usdc.transfer(to, amount) returns (bool success) {
+            if (success) return;
+        } catch {}
+        credits[to] += amount;
+        emit CreditAdded(to, amount);
     }
 }

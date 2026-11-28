@@ -13,6 +13,7 @@ interface IEvaluatorStake {
     function maxExpiryDuration(uint256 agentId) external view returns (uint64);
     function maxBudget(uint256 agentId) external view returns (uint256);
     function isActive(uint256 agentId) external view returns (bool);
+    function isRetired(uint256 agentId) external view returns (bool);
     function onAssigned(uint256 agentId, uint256 jobId, uint256 budget) external;
     function onResolved(uint256 agentId, uint256 jobId) external;
     function clearJob(uint256 agentId, uint256 jobId) external;
@@ -20,5 +21,7 @@ interface IEvaluatorStake {
 }
 
 interface IBondedHook {
-    function cancelOpenJobs(uint256 agentId) external returns (uint256[] memory cancelled);
+    function cancelOpenJobs(uint256 agentId)
+        external
+        returns (uint256[] memory cancelled, uint256[] memory removedPending);
 }
