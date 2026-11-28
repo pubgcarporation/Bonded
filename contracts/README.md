@@ -104,7 +104,7 @@ File: `tests/Bonded.ts`
 npm test
 ```
 
-Current suite (**11 tests**):
+Current suite (**30 tests**):
 
 | Test | What it checks |
 |------|----------------|
@@ -119,8 +119,13 @@ Current suite (**11 tests**):
 | Claimed expiry refund | Budget + 70% bond → client; 30% bond → agent |
 | Resolve window + ACL | `complete` after 7d reverts; client/agent cannot claim |
 | bondRequired | Provider bond = 20% of budget |
+| Credits | A blocked recipient gets a credit instead of a failed payout; `claimCredit` pays it later; `ZeroCredit` when nothing is owed |
+| Wiring | `TokenMismatch` on mixed tokens; `setCore` is one-shot and owner-only; only the core can call bond and stake hooks |
+| Evaluator stake | Withdraw free stake only; coverage stays locked; offline agents cannot apply; only the NFT owner configures |
+| Ratings and slashing | Rating window and double-rate checks; client-only rating; five zero ratings slash to the treasury |
+| Guards | Expiry, budget and title validation; max-budget check; submit and refund checks |
 
-Tests use mocks (`MockERC20`, `MockIdentity`, `MockReputation`) on the Hardhat network — no Arc RPC required.
+Tests use mocks (`MockERC20` with a `setBlocked` helper to simulate a blocklisted address, `MockIdentity`, `MockReputation`) on the Hardhat network — no Arc RPC required.
 
 ## Project layout
 

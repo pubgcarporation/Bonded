@@ -348,7 +348,7 @@ cd contracts
 npm test
 ```
 
-Suite highlights (**11** tests in `tests/Bonded.ts`):
+Suite highlights (**30** tests in `tests/Bonded.ts`):
 
 | Area | Coverage |
 |------|----------|
@@ -358,6 +358,10 @@ Suite highlights (**11** tests in `tests/Bonded.ts`):
 | Agents | rejectAgent, multi-applicant, understake |
 | Refunds | Ghost 80/20; claimed expiry splits |
 | ACL / windows | Resolve after 7d reverts; bondRequired 20% |
+| Credits | Failed payouts become claimable credits; `claimCredit` |
+| Wiring | Token mismatch, one-shot `setCore`, core-only hooks |
+| Stake & ratings | Withdraw limits, locked coverage, rating window, slashing |
+| Guards | Expiry, budget, title, submit and refund checks |
 
 ---
 

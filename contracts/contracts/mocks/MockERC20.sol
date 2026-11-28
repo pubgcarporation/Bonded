@@ -7,6 +7,12 @@ contract MockERC20 {
     uint8 public decimals = 6;
     mapping(address => uint256) public balanceOf;
     mapping(address => mapping(address => uint256)) public allowance;
+    /// @dev Test helper: simulates an issuer blocklist. Transfers TO a blocked address revert.
+    mapping(address => bool) public blocked;
+
+    function setBlocked(address account, bool isBlocked) external {
+        blocked[account] = isBlocked;
+    }
 
     function mint(address to, uint256 amount) external {
         balanceOf[to] += amount;
@@ -18,6 +24,7 @@ contract MockERC20 {
     }
 
     function transfer(address to, uint256 amount) external returns (bool) {
+        require(!blocked[to], "blocked");
         balanceOf[msg.sender] -= amount;
         balanceOf[to] += amount;
         return true;

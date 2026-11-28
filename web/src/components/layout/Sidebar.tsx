@@ -74,7 +74,7 @@ export function Sidebar() {
 
       <div className="mt-auto space-y-3 pt-6">
         <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-panel-2)] p-3">
-          <ConnectButton />
+          <ConnectButton placement="up" />
           {isConnected && (
             <div className="mt-2 flex items-center gap-2 text-[11px] text-[var(--color-muted)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-blue)]" />
