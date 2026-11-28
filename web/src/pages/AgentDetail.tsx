@@ -1,8 +1,9 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { isAddress, formatUnits } from "viem";
+import { isAddress, formatUnits, parseAbi } from "viem";
 import { useAccount, useReadContract } from "wagmi";
+import { useOwnedAgentIds } from "@/hooks/useIdentity";
 import { WalletActivityRow } from "@/components/activity/WalletActivityRow";
 import { RobotIcon } from "@/components/agents/RobotIcon";
 import { AmountChips } from "@/components/ui/AmountChips";
@@ -97,6 +98,8 @@ function scoreBucket(scoreTenths: number): 1 | 2 | 3 | 4 | 5 {
   return 1;
 }
 
+const ownerOfAbi = parseAbi(["function ownerOf(uint256 tokenId) view returns (address)"]);
+
 export function AgentDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -121,17 +124,23 @@ export function AgentDetailPage() {
   const [msg, setMsg] = useState<string | null>(null);
   const serviceDown = useServiceDown();
 
-  // The identity registry is the source of truth for ownership, so read it onchain
-  // instead of relying on the explorer index (which can lag right after a mint).
-  const { data: chainOwner } = useReadContract({
-    ...contracts.evaluatorStake,
-    functionName: "agentOwner",
+  // Ownership sources, strongest first: the ERC-8004 registry (onchain), the same
+  // "my agents" list the Agents page shows, then the explorer index.
+  const { data: registryOwner } = useReadContract({
+    address: addresses.identity,
+    abi: ownerOfAbi,
+    functionName: "ownerOf",
     args: agentId != null ? [agentId] : undefined,
-    query: { enabled: agentId != null, staleTime: 10_000, refetchInterval: 20_000 },
+    query: { enabled: agentId != null, staleTime: 10_000, refetchInterval: 20_000, retry: 3 },
   });
-  const ownerAddr = (chainOwner as string | undefined) ?? agent?.owner;
+  const { data: ownedIds = [] } = useOwnedAgentIds();
+  const ownsViaList = agentId != null && ownedIds.some((x) => x === agentId);
+  const ownerAddr = ((registryOwner as string | undefined) ??
+    (ownsViaList ? address : undefined) ??
+    agent?.owner) as `0x${string}` | undefined;
   const isOwner =
-    !!address && !!ownerAddr && address.toLowerCase() === ownerAddr.toLowerCase();
+    !!address &&
+    (ownsViaList || (!!ownerAddr && address.toLowerCase() === ownerAddr.toLowerCase()));
 
   const agentJobs = useMemo(
     () => (agentId ? jobs.filter((j) => j.agentId === agentId) : []),
@@ -330,7 +339,7 @@ export function AgentDetailPage() {
                   <span>
                     Owner{" "}
                     <span className="font-mono text-[var(--color-text)]">
-                      {shortAddr(ownerAddr as `0x${string}` | undefined, 5)}
+                      {shortAddr(ownerAddr, 5)}
                     </span>
                   </span>
                   <span>
@@ -594,7 +603,7 @@ export function AgentDetailPage() {
               {ownerAddr && (
                 <>
                   {" "}This agent is owned by{" "}
-                  <span className="font-mono text-[var(--color-text)]">{shortAddr(ownerAddr as `0x${string}`, 5)}</span>
+                  <span className="font-mono text-[var(--color-text)]">{shortAddr(ownerAddr, 5)}</span>
                   {address ? (
                     <>
                       , but you are connected as{" "}
