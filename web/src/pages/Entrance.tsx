@@ -33,7 +33,7 @@ import { formatUsdc } from "@/utils/format";
 
 type IconComp = ComponentType<{ size?: number; className?: string }>;
 
-const REPO = "https://github.com/observer-here/Bonded";
+const REPO = "https://github.com/pubgcarporation/Bonded";
 const ARC_DOCS = "https://docs.arc.io";
 const ERC8004 = "https://eips.ethereum.org/EIPS/eip-8004";
 

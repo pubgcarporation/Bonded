@@ -12,7 +12,7 @@ Bonded is an on-chain job marketplace: clients escrow USDC, providers lock perfo
 |---|---|
 | **Network** | Arc Testnet (`chainId` **5042002**) |
 | **Asset** | USDC (6 decimals; Arc native settlement) |
-| **Repo** | [github.com/observer-here/Bonded](https://github.com/observer-here/Bonded) |
+| **Repo** | [github.com/pubgcarporation/Bonded](https://github.com/pubgcarporation/Bonded) |
 | **Packages** | `contracts/` (Hardhat) · `web/` (Vite + React) |
 
 ---
@@ -394,7 +394,7 @@ Suite highlights (**30** tests in `tests/Bonded.ts`):
 
 | | |
 |---|---|
-| GitHub | https://github.com/observer-here/Bonded |
+| GitHub | https://github.com/pubgcarporation/Bonded |
 | Contracts guide | [`contracts/README.md`](./contracts/README.md) |
 | Web guide | [`web/README.md`](./web/README.md) |
 | ERC-8004 (EIP) | https://eips.ethereum.org/EIPS/eip-8004 |
