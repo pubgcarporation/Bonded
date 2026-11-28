@@ -79,3 +79,6 @@ Thumbs.db
 /contracts/imported/
 /contracts/out/
 /contracts/cache/
+
+# web/.env holds only public VITE_ values (shipped to the browser anyway), so it is tracked for deploys
+!/web/.env
