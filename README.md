@@ -191,9 +191,9 @@ Web stack: React 19, wagmi / viem, Privy, TanStack Query, React Router, Tailwind
 
 | Contract | Address |
 |----------|---------|
-| **Bonded** | [`0x500AbaccCDb3acF312C6E391955c4b50F465F182`](https://explorer.testnet.arc.io/address/0x500AbaccCDb3acF312C6E391955c4b50F465F182) |
-| **EvaluatorStake** | [`0x9CB6b2DC868683f3E1F8126F368DbA6CC3D7f84b`](https://explorer.testnet.arc.io/address/0x9CB6b2DC868683f3E1F8126F368DbA6CC3D7f84b) |
-| **ProviderBond** | [`0x1C8B8A2b1aeb55FCC84117C33F3BB4960122612C`](https://explorer.testnet.arc.io/address/0x1C8B8A2b1aeb55FCC84117C33F3BB4960122612C) |
+| **Bonded** | [`0x28060e8Bf2b28Ce690d240a30B6B2d01a2D46DA0`](https://explorer.testnet.arc.io/address/0x28060e8Bf2b28Ce690d240a30B6B2d01a2D46DA0) |
+| **EvaluatorStake** | [`0x47CB03Ea53342785C584969732630dB7fd19f81a`](https://explorer.testnet.arc.io/address/0x47CB03Ea53342785C584969732630dB7fd19f81a) |
+| **ProviderBond** | [`0x9DA38d3f80B2fa714A9772bF8aEbA30Ea5908FC6`](https://explorer.testnet.arc.io/address/0x9DA38d3f80B2fa714A9772bF8aEbA30Ea5908FC6) |
 | USDC | `0x3600000000000000000000000000000000000000` |
 | Identity registry | `0x8004A818BFB912233c491871b3d84c89A494BD9e` |
 | Reputation registry | `0x8004B663056A597Dffe9eCcC1965A193B7388713` |

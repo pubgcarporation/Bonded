@@ -1,393 +1,365 @@
 {
-  "address": "0x1C8B8A2b1aeb55FCC84117C33F3BB4960122612C",
+  "address": "0x9DA38d3f80B2fa714A9772bF8aEbA30Ea5908FC6",
+  "transactionHash": "0xdca7a133f8303b1a18884f7658573ae534e5e57c7f9a70f760b539f77c4afc74",
+  "chainId": 5042002,
+  "deployer": "0x3b1240954f738596418B4b3b636C51C677De3f99",
   "abi": [
     {
+      "type": "constructor",
       "inputs": [
         {
-          "internalType": "address",
           "name": "usdc_",
-          "type": "address"
+          "type": "address",
+          "internalType": "address"
         },
         {
-          "internalType": "uint16",
           "name": "bondBP_",
-          "type": "uint16"
+          "type": "uint16",
+          "internalType": "uint16"
         }
       ],
-      "stateMutability": "nonpayable",
-      "type": "constructor"
+      "stateMutability": "nonpayable"
     },
     {
-      "inputs": [],
-      "name": "AlreadyLocked",
-      "type": "error"
-    },
-    {
-      "inputs": [],
-      "name": "CoreAlreadySet",
-      "type": "error"
-    },
-    {
-      "inputs": [],
-      "name": "InvalidBondBP",
-      "type": "error"
-    },
-    {
-      "inputs": [],
-      "name": "NotCore",
-      "type": "error"
-    },
-    {
-      "inputs": [],
-      "name": "NotLocked",
-      "type": "error"
-    },
-    {
-      "inputs": [],
-      "name": "NotOwner",
-      "type": "error"
-    },
-    {
-      "inputs": [],
-      "name": "TransferFailed",
-      "type": "error"
-    },
-    {
-      "inputs": [],
-      "name": "ZeroAddress",
-      "type": "error"
-    },
-    {
-      "anonymous": false,
-      "inputs": [
-        {
-          "indexed": true,
-          "internalType": "uint256",
-          "name": "jobId",
-          "type": "uint256"
-        },
-        {
-          "indexed": true,
-          "internalType": "address",
-          "name": "provider",
-          "type": "address"
-        },
-        {
-          "indexed": false,
-          "internalType": "uint256",
-          "name": "amount",
-          "type": "uint256"
-        }
-      ],
-      "name": "BondLocked",
-      "type": "event"
-    },
-    {
-      "anonymous": false,
-      "inputs": [
-        {
-          "indexed": true,
-          "internalType": "uint256",
-          "name": "jobId",
-          "type": "uint256"
-        },
-        {
-          "indexed": true,
-          "internalType": "address",
-          "name": "to",
-          "type": "address"
-        },
-        {
-          "indexed": false,
-          "internalType": "uint256",
-          "name": "amount",
-          "type": "uint256"
-        }
-      ],
-      "name": "BondReleased",
-      "type": "event"
-    },
-    {
-      "anonymous": false,
-      "inputs": [
-        {
-          "indexed": true,
-          "internalType": "address",
-          "name": "core",
-          "type": "address"
-        }
-      ],
-      "name": "CoreSet",
-      "type": "event"
-    },
-    {
-      "inputs": [],
+      "type": "function",
       "name": "bondBP",
+      "inputs": [],
       "outputs": [
         {
-          "internalType": "uint16",
           "name": "",
-          "type": "uint16"
+          "type": "uint16",
+          "internalType": "uint16"
         }
       ],
-      "stateMutability": "view",
-      "type": "function"
+      "stateMutability": "view"
     },
     {
-      "inputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
+      "type": "function",
       "name": "bondOf",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
       "inputs": [
         {
-          "internalType": "uint256",
-          "name": "budget",
-          "type": "uint256"
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
         }
       ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
       "name": "bondRequired",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
-      "inputs": [],
-      "name": "core",
-      "outputs": [
-        {
-          "internalType": "address",
-          "name": "",
-          "type": "address"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
       "inputs": [
         {
-          "internalType": "uint256",
-          "name": "jobId",
-          "type": "uint256"
-        },
-        {
-          "internalType": "address",
-          "name": "provider",
-          "type": "address"
-        },
-        {
-          "internalType": "uint256",
           "name": "budget",
-          "type": "uint256"
+          "type": "uint256",
+          "internalType": "uint256"
         }
       ],
-      "name": "lock",
       "outputs": [
         {
-          "internalType": "uint256",
-          "name": "amount",
-          "type": "uint256"
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
         }
       ],
-      "stateMutability": "nonpayable",
-      "type": "function"
+      "stateMutability": "view"
     },
     {
-      "inputs": [
-        {
-          "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "name": "locked",
-      "outputs": [
-        {
-          "internalType": "bool",
-          "name": "",
-          "type": "bool"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
+      "type": "function",
+      "name": "claimCredit",
       "inputs": [],
-      "name": "owner",
-      "outputs": [
-        {
-          "internalType": "address",
-          "name": "",
-          "type": "address"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
+      "outputs": [],
+      "stateMutability": "nonpayable"
     },
     {
+      "type": "function",
+      "name": "core",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "credits",
       "inputs": [
         {
-          "internalType": "uint256",
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "lock",
+      "inputs": [
+        {
           "name": "jobId",
-          "type": "uint256"
+          "type": "uint256",
+          "internalType": "uint256"
         },
         {
-          "internalType": "address",
-          "name": "to",
-          "type": "address"
+          "name": "provider",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "budget",
+          "type": "uint256",
+          "internalType": "uint256"
         }
       ],
-      "name": "release",
       "outputs": [
         {
-          "internalType": "uint256",
           "name": "amount",
-          "type": "uint256"
+          "type": "uint256",
+          "internalType": "uint256"
         }
       ],
-      "stateMutability": "nonpayable",
-      "type": "function"
+      "stateMutability": "nonpayable"
     },
     {
+      "type": "function",
+      "name": "locked",
       "inputs": [
         {
-          "internalType": "address",
-          "name": "core_",
-          "type": "address"
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
         }
       ],
-      "name": "setCore",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [],
-      "name": "usdc",
       "outputs": [
         {
-          "internalType": "contract IERC20",
           "name": "",
-          "type": "address"
+          "type": "bool",
+          "internalType": "bool"
         }
       ],
-      "stateMutability": "view",
-      "type": "function"
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "owner",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "release",
+      "inputs": [
+        {
+          "name": "jobId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setCore",
+      "inputs": [
+        {
+          "name": "core_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "usdc",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IERC20"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "event",
+      "name": "BondLocked",
+      "inputs": [
+        {
+          "name": "jobId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "provider",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "BondReleased",
+      "inputs": [
+        {
+          "name": "jobId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "CoreSet",
+      "inputs": [
+        {
+          "name": "core",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "CreditAdded",
+      "inputs": [
+        {
+          "name": "recipient",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "error",
+      "name": "AlreadyLocked",
+      "inputs": [
+        {
+          "name": "jobId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "CoreAlreadySet",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidBondBP",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotCore",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotLocked",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotOwner",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "Reentrant",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "TransferFailed",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ZeroAddress",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ZeroCredit",
+      "inputs": []
     }
   ],
-  "transactionHash": "0xc78e5eb08bff288e47044d588f5a6800340ca81c3a84e40c1b748ca1a2307951",
-  "receipt": {
-    "to": null,
-    "from": "0xA7b4c3A498B7FE206fCD3888bDe6b72264729f4a",
-    "contractAddress": "0x1C8B8A2b1aeb55FCC84117C33F3BB4960122612C",
-    "transactionIndex": 9,
-    "gasUsed": "479193",
-    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-    "blockHash": "0xec7c792152da9e8ba4021c3dcfb436aab5f7f53ff1bb1eb3ba3a34e7985a33af",
-    "transactionHash": "0xc78e5eb08bff288e47044d588f5a6800340ca81c3a84e40c1b748ca1a2307951",
-    "logs": [],
-    "blockNumber": 53289189,
-    "cumulativeGasUsed": "1453289",
-    "status": 1,
-    "byzantium": true
-  },
-  "args": [
-    "0x3600000000000000000000000000000000000000",
-    2000
-  ],
-  "numDeployments": 1,
-  "solcInputHash": "d7d241ecf2717c62a791aa91701ee1f8",
-  "metadata": "{\"compiler\":{\"version\":\"0.8.24+commit.e11b9ed9\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"usdc_\",\"type\":\"address\"},{\"internalType\":\"uint16\",\"name\":\"bondBP_\",\"type\":\"uint16\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"AlreadyLocked\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"CoreAlreadySet\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidBondBP\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotCore\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotLocked\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotOwner\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TransferFailed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ZeroAddress\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"jobId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"provider\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"BondLocked\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"jobId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"BondReleased\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"core\",\"type\":\"address\"}],\"name\":\"CoreSet\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"bondBP\",\"outputs\":[{\"internalType\":\"uint16\",\"name\":\"\",\"type\":\"uint16\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"bondOf\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"budget\",\"type\":\"uint256\"}],\"name\":\"bondRequired\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"core\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"jobId\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"provider\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"budget\",\"type\":\"uint256\"}],\"name\":\"lock\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"locked\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"jobId\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"}],\"name\":\"release\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"core_\",\"type\":\"address\"}],\"name\":\"setCore\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"usdc\",\"outputs\":[{\"internalType\":\"contract IERC20\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/bonds/ProviderBond.sol\":\"ProviderBond\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"contracts/bonds/ProviderBond.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.24;\\n\\nimport {IERC20} from \\\"../interfaces/IERC20.sol\\\";\\nimport {IProviderBond} from \\\"../interfaces/IBonds.sol\\\";\\n\\ncontract ProviderBond is IProviderBond {\\n    IERC20 public immutable usdc;\\n    uint16 public immutable bondBP;\\n    address public immutable owner;\\n    address public core;\\n\\n    mapping(uint256 => uint256) public bondOf;\\n    mapping(uint256 => bool) public locked;\\n\\n    event CoreSet(address indexed core);\\n    event BondLocked(uint256 indexed jobId, address indexed provider, uint256 amount);\\n    event BondReleased(uint256 indexed jobId, address indexed to, uint256 amount);\\n\\n    error NotCore();\\n    error NotOwner();\\n    error CoreAlreadySet();\\n    error AlreadyLocked();\\n    error NotLocked();\\n    error TransferFailed();\\n    error ZeroAddress();\\n    error InvalidBondBP();\\n\\n    modifier onlyCore() {\\n        if (msg.sender != core) revert NotCore();\\n        _;\\n    }\\n\\n    constructor(address usdc_, uint16 bondBP_) {\\n        if (usdc_ == address(0)) revert ZeroAddress();\\n        if (bondBP_ > 10_000) revert InvalidBondBP();\\n        usdc = IERC20(usdc_);\\n        bondBP = bondBP_;\\n        owner = msg.sender;\\n    }\\n\\n    function setCore(address core_) external {\\n        if (msg.sender != owner) revert NotOwner();\\n        if (core != address(0)) revert CoreAlreadySet();\\n        if (core_ == address(0)) revert ZeroAddress();\\n        core = core_;\\n        emit CoreSet(core_);\\n    }\\n\\n    function bondRequired(uint256 budget) public view returns (uint256) {\\n        return (budget * bondBP) / 10_000;\\n    }\\n\\n    function lock(uint256 jobId, address provider, uint256 budget) external onlyCore returns (uint256 amount) {\\n        if (locked[jobId]) revert AlreadyLocked();\\n        amount = bondRequired(budget);\\n        locked[jobId] = true;\\n        if (amount != 0) {\\n            if (!usdc.transferFrom(provider, address(this), amount)) revert TransferFailed();\\n            bondOf[jobId] = amount;\\n        }\\n        emit BondLocked(jobId, provider, amount);\\n    }\\n\\n    function release(uint256 jobId, address to) external onlyCore returns (uint256 amount) {\\n        if (!locked[jobId]) revert NotLocked();\\n        amount = bondOf[jobId];\\n        delete bondOf[jobId];\\n        delete locked[jobId];\\n        if (amount != 0 && !usdc.transfer(to, amount)) revert TransferFailed();\\n        emit BondReleased(jobId, to, amount);\\n    }\\n}\\n\",\"keccak256\":\"0x7e531cfd0a0dd03b4d932af22b9d84f56b2d10f4b51779b6aecbbaac30ff601d\",\"license\":\"MIT\"},\"contracts/interfaces/IBonds.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.24;\\n\\ninterface IProviderBond {\\n    function lock(uint256 jobId, address provider, uint256 budget) external returns (uint256 amount);\\n    function release(uint256 jobId, address to) external returns (uint256 amount);\\n    function bondRequired(uint256 budget) external view returns (uint256);\\n}\\n\\ninterface IEvaluatorStake {\\n    function ratingWindow() external view returns (uint64);\\n    function agentOwner(uint256 agentId) external view returns (address);\\n    function maxExpiryDuration(uint256 agentId) external view returns (uint64);\\n    function maxBudget(uint256 agentId) external view returns (uint256);\\n    function isActive(uint256 agentId) external view returns (bool);\\n    function onAssigned(uint256 agentId, uint256 jobId, uint256 budget) external;\\n    function onResolved(uint256 agentId, uint256 jobId) external;\\n    function clearJob(uint256 agentId, uint256 jobId) external;\\n    function applyRating(uint256 agentId, uint16 scoreTenths, uint256 budget) external;\\n}\\n\\ninterface IBondedHook {\\n    function cancelOpenJobs(uint256 agentId) external returns (uint256[] memory cancelled);\\n}\\n\",\"keccak256\":\"0x373c378d3f75c056548d2c9bcb178884e2aae34b3d5949521226712f429333f7\",\"license\":\"MIT\"},\"contracts/interfaces/IERC20.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.24;\\n\\ninterface IERC20 {\\n    function transfer(address to, uint256 amount) external returns (bool);\\n    function transferFrom(address from, address to, uint256 amount) external returns (bool);\\n}\\n\",\"keccak256\":\"0x2f7416b7004d2c9613f5eb0a54671939e4012b7b1e8a69ba81c89c12715f6a86\",\"license\":\"MIT\"}},\"version\":1}",
-  "bytecode": "0x60e060405234801561001057600080fd5b506040516108db3803806108db83398101604081905261002f9161009b565b6001600160a01b0382166100565760405163d92e233d60e01b815260040160405180910390fd5b6127108161ffff16111561007d576040516338c3dc6d60e01b815260040160405180910390fd5b6001600160a01b0390911660805261ffff1660a0523360c0526100e8565b600080604083850312156100ae57600080fd5b82516001600160a01b03811681146100c557600080fd5b602084015190925061ffff811681146100dd57600080fd5b809150509250929050565b60805160a05160c0516107a96101326000396000818161016f015261025801526000818160a80152610217015260008181610108015281816103e2015261056b01526107a96000f3fe608060405234801561001057600080fd5b506004361061009e5760003560e01c80638da5cb5b116100665780638da5cb5b1461016a578063b45a3c0e14610191578063c60df258146101c4578063cf27cfc4146101e4578063f2f4eb26146101f757600080fd5b80630ffefecf146100a35780632c12f1db146100e25780633e413bee1461010357806380009630146101425780638124fea614610157575b600080fd5b6100ca7f000000000000000000000000000000000000000000000000000000000000000081565b60405161ffff90911681526020015b60405180910390f35b6100f56100f0366004610652565b61020a565b6040519081526020016100d9565b61012a7f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020016100d9565b610155610150366004610687565b61024d565b005b6100f56101653660046106a9565b61032f565b61012a7f000000000000000000000000000000000000000000000000000000000000000081565b6101b461019f366004610652565b60026020526000908152604090205460ff1681565b60405190151581526020016100d9565b6100f56101d2366004610652565b60016020526000908152604090205481565b6100f56101f23660046106d5565b6104b9565b60005461012a906001600160a01b031681565b600061271061023d61ffff7f0000000000000000000000000000000000000000000000000000000000000000168461070a565b610247919061072f565b92915050565b336001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001614610296576040516330cd747160e01b815260040160405180910390fd5b6000546001600160a01b0316156102c05760405163b99dfcab60e01b815260040160405180910390fd5b6001600160a01b0381166102e75760405163d92e233d60e01b815260040160405180910390fd5b600080546001600160a01b0319166001600160a01b038316908117825560405190917f90db982ad7e7c631cc388cc3f76688bf08ffe8a87e161db50887cf7ef4194dee91a250565b600080546001600160a01b0316331461035b5760405163e2aae06b60e01b815260040160405180910390fd5b60008381526002602052604090205460ff1661038a57604051631834e26560e01b815260040160405180910390fd5b5060008281526001602090815260408083208054908490556002909252909120805460ff191690558015801590610451575060405163a9059cbb60e01b81526001600160a01b038381166004830152602482018390527f0000000000000000000000000000000000000000000000000000000000000000169063a9059cbb906044016020604051808303816000875af115801561042b573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061044f9190610751565b155b1561046f576040516312171d8360e31b815260040160405180910390fd5b816001600160a01b0316837f237ac240588fc2f18748d2b311309d8199900409a14802ac197d8e56d6691172836040516104ab91815260200190565b60405180910390a392915050565b600080546001600160a01b031633146104e55760405163e2aae06b60e01b815260040160405180910390fd5b60008481526002602052604090205460ff1615610515576040516317c3335f60e21b815260040160405180910390fd5b61051e8261020a565b6000858152600260205260409020805460ff1916600117905590508015610607576040516323b872dd60e01b81526001600160a01b038481166004830152306024830152604482018390527f000000000000000000000000000000000000000000000000000000000000000016906323b872dd906064016020604051808303816000875af11580156105b4573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906105d89190610751565b6105f5576040516312171d8360e31b815260040160405180910390fd5b60008481526001602052604090208190555b826001600160a01b0316847fb16708100112dc43552926992ba0fe463de6beaae2605321375f73c3626178778360405161064391815260200190565b60405180910390a39392505050565b60006020828403121561066457600080fd5b5035919050565b80356001600160a01b038116811461068257600080fd5b919050565b60006020828403121561069957600080fd5b6106a28261066b565b9392505050565b600080604083850312156106bc57600080fd5b823591506106cc6020840161066b565b90509250929050565b6000806000606084860312156106ea57600080fd5b833592506106fa6020850161066b565b9150604084013590509250925092565b808202811582820484141761024757634e487b7160e01b600052601160045260246000fd5b60008261074c57634e487b7160e01b600052601260045260246000fd5b500490565b60006020828403121561076357600080fd5b815180151581146106a257600080fdfea26469706673582212200470d33bbd1959131e8bb5882de08734ef5052a5bc6974700b3d051bcc653d7c64736f6c63430008180033",
-  "deployedBytecode": "0x608060405234801561001057600080fd5b506004361061009e5760003560e01c80638da5cb5b116100665780638da5cb5b1461016a578063b45a3c0e14610191578063c60df258146101c4578063cf27cfc4146101e4578063f2f4eb26146101f757600080fd5b80630ffefecf146100a35780632c12f1db146100e25780633e413bee1461010357806380009630146101425780638124fea614610157575b600080fd5b6100ca7f000000000000000000000000000000000000000000000000000000000000000081565b60405161ffff90911681526020015b60405180910390f35b6100f56100f0366004610652565b61020a565b6040519081526020016100d9565b61012a7f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020016100d9565b610155610150366004610687565b61024d565b005b6100f56101653660046106a9565b61032f565b61012a7f000000000000000000000000000000000000000000000000000000000000000081565b6101b461019f366004610652565b60026020526000908152604090205460ff1681565b60405190151581526020016100d9565b6100f56101d2366004610652565b60016020526000908152604090205481565b6100f56101f23660046106d5565b6104b9565b60005461012a906001600160a01b031681565b600061271061023d61ffff7f0000000000000000000000000000000000000000000000000000000000000000168461070a565b610247919061072f565b92915050565b336001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001614610296576040516330cd747160e01b815260040160405180910390fd5b6000546001600160a01b0316156102c05760405163b99dfcab60e01b815260040160405180910390fd5b6001600160a01b0381166102e75760405163d92e233d60e01b815260040160405180910390fd5b600080546001600160a01b0319166001600160a01b038316908117825560405190917f90db982ad7e7c631cc388cc3f76688bf08ffe8a87e161db50887cf7ef4194dee91a250565b600080546001600160a01b0316331461035b5760405163e2aae06b60e01b815260040160405180910390fd5b60008381526002602052604090205460ff1661038a57604051631834e26560e01b815260040160405180910390fd5b5060008281526001602090815260408083208054908490556002909252909120805460ff191690558015801590610451575060405163a9059cbb60e01b81526001600160a01b038381166004830152602482018390527f0000000000000000000000000000000000000000000000000000000000000000169063a9059cbb906044016020604051808303816000875af115801561042b573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061044f9190610751565b155b1561046f576040516312171d8360e31b815260040160405180910390fd5b816001600160a01b0316837f237ac240588fc2f18748d2b311309d8199900409a14802ac197d8e56d6691172836040516104ab91815260200190565b60405180910390a392915050565b600080546001600160a01b031633146104e55760405163e2aae06b60e01b815260040160405180910390fd5b60008481526002602052604090205460ff1615610515576040516317c3335f60e21b815260040160405180910390fd5b61051e8261020a565b6000858152600260205260409020805460ff1916600117905590508015610607576040516323b872dd60e01b81526001600160a01b038481166004830152306024830152604482018390527f000000000000000000000000000000000000000000000000000000000000000016906323b872dd906064016020604051808303816000875af11580156105b4573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906105d89190610751565b6105f5576040516312171d8360e31b815260040160405180910390fd5b60008481526001602052604090208190555b826001600160a01b0316847fb16708100112dc43552926992ba0fe463de6beaae2605321375f73c3626178778360405161064391815260200190565b60405180910390a39392505050565b60006020828403121561066457600080fd5b5035919050565b80356001600160a01b038116811461068257600080fd5b919050565b60006020828403121561069957600080fd5b6106a28261066b565b9392505050565b600080604083850312156106bc57600080fd5b823591506106cc6020840161066b565b90509250929050565b6000806000606084860312156106ea57600080fd5b833592506106fa6020850161066b565b9150604084013590509250925092565b808202811582820484141761024757634e487b7160e01b600052601160045260246000fd5b60008261074c57634e487b7160e01b600052601260045260246000fd5b500490565b60006020828403121561076357600080fd5b815180151581146106a257600080fdfea26469706673582212200470d33bbd1959131e8bb5882de08734ef5052a5bc6974700b3d051bcc653d7c64736f6c63430008180033",
-  "devdoc": {
-    "kind": "dev",
-    "methods": {},
-    "version": 1
-  },
-  "userdoc": {
-    "kind": "user",
-    "methods": {},
-    "version": 1
-  },
-  "storageLayout": {
-    "storage": [
-      {
-        "astId": 3481,
-        "contract": "contracts/bonds/ProviderBond.sol:ProviderBond",
-        "label": "core",
-        "offset": 0,
-        "slot": "0",
-        "type": "t_address"
-      },
-      {
-        "astId": 3485,
-        "contract": "contracts/bonds/ProviderBond.sol:ProviderBond",
-        "label": "bondOf",
-        "offset": 0,
-        "slot": "1",
-        "type": "t_mapping(t_uint256,t_uint256)"
-      },
-      {
-        "astId": 3489,
-        "contract": "contracts/bonds/ProviderBond.sol:ProviderBond",
-        "label": "locked",
-        "offset": 0,
-        "slot": "2",
-        "type": "t_mapping(t_uint256,t_bool)"
-      }
-    ],
-    "types": {
-      "t_address": {
-        "encoding": "inplace",
-        "label": "address",
-        "numberOfBytes": "20"
-      },
-      "t_bool": {
-        "encoding": "inplace",
-        "label": "bool",
-        "numberOfBytes": "1"
-      },
-      "t_mapping(t_uint256,t_bool)": {
-        "encoding": "mapping",
-        "key": "t_uint256",
-        "label": "mapping(uint256 => bool)",
-        "numberOfBytes": "32",
-        "value": "t_bool"
-      },
-      "t_mapping(t_uint256,t_uint256)": {
-        "encoding": "mapping",
-        "key": "t_uint256",
-        "label": "mapping(uint256 => uint256)",
-        "numberOfBytes": "32",
-        "value": "t_uint256"
-      },
-      "t_uint256": {
-        "encoding": "inplace",
-        "label": "uint256",
-        "numberOfBytes": "32"
-      }
-    }
-  }
+  "bytecode": "0x60e06040526001600455348015610014575f5ffd5b50604051610bb4380380610bb48339810160408190526100339161009f565b6001600160a01b03821661005a5760405163d92e233d60e01b815260040160405180910390fd5b6127108161ffff161115610081576040516338c3dc6d60e01b815260040160405180910390fd5b6001600160a01b0390911660805261ffff1660a0523360c0526100e8565b5f5f604083850312156100b0575f5ffd5b82516001600160a01b03811681146100c6575f5ffd5b602084015190925061ffff811681146100dd575f5ffd5b809150509250929050565b60805160a05160c051610a7961013b5f395f818161018901526103ab01525f818160ba015261036a01525f8181610124015281816102cf0152818161056b0152818161072001526108340152610a795ff3fe608060405234801561000f575f5ffd5b50600436106100b1575f3560e01c80638da5cb5b1161006e5780638da5cb5b14610184578063b45a3c0e146101ab578063c60df258146101dd578063cf27cfc4146101fc578063f2f4eb261461020f578063fe5ff46814610221575f5ffd5b80630ffefecf146100b55780631333db2e146100f45780632c12f1db146100fe5780633e413bee1461011f578063800096301461015e5780638124fea614610171575b5f5ffd5b6100dc7f000000000000000000000000000000000000000000000000000000000000000081565b60405161ffff90911681526020015b60405180910390f35b6100fc610240565b005b61011161010c366004610918565b61035e565b6040519081526020016100eb565b6101467f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020016100eb565b6100fc61016c36600461094a565b6103a0565b61011161017f36600461096a565b610480565b6101467f000000000000000000000000000000000000000000000000000000000000000081565b6101cd6101b9366004610918565b60026020525f908152604090205460ff1681565b60405190151581526020016100eb565b6101116101eb366004610918565b60016020525f908152604090205481565b61011161020a366004610994565b61066a565b5f54610146906001600160a01b031681565b61011161022f36600461094a565b60036020525f908152604090205481565b6004546002036102635760405163769dd35360e11b815260040160405180910390fd5b6002600455335f90815260036020526040812054908190036102985760405163d272ab9f60e01b815260040160405180910390fd5b335f81815260036020526040808220919091555163a9059cbb60e01b81526004810191909152602481018290526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000169063a9059cbb906044016020604051808303815f875af1158015610315573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061033991906109c7565b610356576040516312171d8360e31b815260040160405180910390fd5b506001600455565b5f61271061039061ffff7f000000000000000000000000000000000000000000000000000000000000000016846109fa565b61039a9190610a11565b92915050565b336001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016146103e9576040516330cd747160e01b815260040160405180910390fd5b5f546001600160a01b0316156104125760405163b99dfcab60e01b815260040160405180910390fd5b6001600160a01b0381166104395760405163d92e233d60e01b815260040160405180910390fd5b5f80546001600160a01b0319166001600160a01b038316908117825560405190917f90db982ad7e7c631cc388cc3f76688bf08ffe8a87e161db50887cf7ef4194dee91a250565b5f80546001600160a01b031633146104ab5760405163e2aae06b60e01b815260040160405180910390fd5b6004546002036104ce5760405163769dd35360e11b815260040160405180910390fd5b600260048190555f848152602091909152604090205460ff1661050457604051631834e26560e01b815260040160405180910390fd5b505f82815260016020908152604080832080549084905560029092528220805460ff1916905590546001600160a01b039081169083160361061157801561060c5760405163a9059cbb60e01b81526001600160a01b038381166004830152602482018390527f0000000000000000000000000000000000000000000000000000000000000000169063a9059cbb906044016020604051808303815f875af19250505080156105cf575060408051601f3d908101601f191682019092526105cc918101906109c7565b60015b6105ec576040516312171d8360e31b815260040160405180910390fd5b8061060a576040516312171d8360e31b815260040160405180910390fd5b505b61061b565b61061b8282610803565b816001600160a01b0316837f237ac240588fc2f18748d2b311309d8199900409a14802ac197d8e56d66911728360405161065791815260200190565b60405180910390a3600160045592915050565b5f80546001600160a01b031633146106955760405163e2aae06b60e01b815260040160405180910390fd5b5f8481526002602052604090205460ff16156106cb5760405163e7743e3160e01b81526004810185905260240160405180910390fd5b6106d48261035e565b5f858152600260205260409020805460ff19166001179055905080156107b8576040516323b872dd60e01b81526001600160a01b038481166004830152306024830152604482018390527f000000000000000000000000000000000000000000000000000000000000000016906323b872dd906064016020604051808303815f875af1158015610766573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061078a91906109c7565b6107a7576040516312171d8360e31b815260040160405180910390fd5b5f8481526001602052604090208190555b826001600160a01b0316847fb16708100112dc43552926992ba0fe463de6beaae2605321375f73c362617877836040516107f491815260200190565b60405180910390a39392505050565b805f0361080e575050565b60405163a9059cbb60e01b81526001600160a01b038381166004830152602482018390527f0000000000000000000000000000000000000000000000000000000000000000169063a9059cbb906044016020604051808303815f875af1925050508015610898575060408051601f3d908101601f19168201909252610895918101906109c7565b60015b156108aa5780156108a857505050565b505b6001600160a01b0382165f90815260036020526040812080548392906108d1908490610a30565b90915550506040518181526001600160a01b038316907f648ec643b30463f72debf7027a0f9ff84bbdf4dc1a2a7ab973cb77dec53265689060200160405180910390a25050565b5f60208284031215610928575f5ffd5b5035919050565b80356001600160a01b0381168114610945575f5ffd5b919050565b5f6020828403121561095a575f5ffd5b6109638261092f565b9392505050565b5f5f6040838503121561097b575f5ffd5b8235915061098b6020840161092f565b90509250929050565b5f5f5f606084860312156109a6575f5ffd5b833592506109b66020850161092f565b929592945050506040919091013590565b5f602082840312156109d7575f5ffd5b81518015158114610963575f5ffd5b634e487b7160e01b5f52601160045260245ffd5b808202811582820484141761039a5761039a6109e6565b5f82610a2b57634e487b7160e01b5f52601260045260245ffd5b500490565b8082018082111561039a5761039a6109e656fea26469706673582212209f00ed0d428a6e11a7850aecf227fe901ff79db94cb31b1a9c1f9201c5f0bd5a64736f6c634300081c0033",
+  "deployedBytecode": "0x608060405234801561000f575f5ffd5b50600436106100b1575f3560e01c80638da5cb5b1161006e5780638da5cb5b14610184578063b45a3c0e146101ab578063c60df258146101dd578063cf27cfc4146101fc578063f2f4eb261461020f578063fe5ff46814610221575f5ffd5b80630ffefecf146100b55780631333db2e146100f45780632c12f1db146100fe5780633e413bee1461011f578063800096301461015e5780638124fea614610171575b5f5ffd5b6100dc7f000000000000000000000000000000000000000000000000000000000000000081565b60405161ffff90911681526020015b60405180910390f35b6100fc610240565b005b61011161010c366004610918565b61035e565b6040519081526020016100eb565b6101467f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020016100eb565b6100fc61016c36600461094a565b6103a0565b61011161017f36600461096a565b610480565b6101467f000000000000000000000000000000000000000000000000000000000000000081565b6101cd6101b9366004610918565b60026020525f908152604090205460ff1681565b60405190151581526020016100eb565b6101116101eb366004610918565b60016020525f908152604090205481565b61011161020a366004610994565b61066a565b5f54610146906001600160a01b031681565b61011161022f36600461094a565b60036020525f908152604090205481565b6004546002036102635760405163769dd35360e11b815260040160405180910390fd5b6002600455335f90815260036020526040812054908190036102985760405163d272ab9f60e01b815260040160405180910390fd5b335f81815260036020526040808220919091555163a9059cbb60e01b81526004810191909152602481018290526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000169063a9059cbb906044016020604051808303815f875af1158015610315573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061033991906109c7565b610356576040516312171d8360e31b815260040160405180910390fd5b506001600455565b5f61271061039061ffff7f000000000000000000000000000000000000000000000000000000000000000016846109fa565b61039a9190610a11565b92915050565b336001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016146103e9576040516330cd747160e01b815260040160405180910390fd5b5f546001600160a01b0316156104125760405163b99dfcab60e01b815260040160405180910390fd5b6001600160a01b0381166104395760405163d92e233d60e01b815260040160405180910390fd5b5f80546001600160a01b0319166001600160a01b038316908117825560405190917f90db982ad7e7c631cc388cc3f76688bf08ffe8a87e161db50887cf7ef4194dee91a250565b5f80546001600160a01b031633146104ab5760405163e2aae06b60e01b815260040160405180910390fd5b6004546002036104ce5760405163769dd35360e11b815260040160405180910390fd5b600260048190555f848152602091909152604090205460ff1661050457604051631834e26560e01b815260040160405180910390fd5b505f82815260016020908152604080832080549084905560029092528220805460ff1916905590546001600160a01b039081169083160361061157801561060c5760405163a9059cbb60e01b81526001600160a01b038381166004830152602482018390527f0000000000000000000000000000000000000000000000000000000000000000169063a9059cbb906044016020604051808303815f875af19250505080156105cf575060408051601f3d908101601f191682019092526105cc918101906109c7565b60015b6105ec576040516312171d8360e31b815260040160405180910390fd5b8061060a576040516312171d8360e31b815260040160405180910390fd5b505b61061b565b61061b8282610803565b816001600160a01b0316837f237ac240588fc2f18748d2b311309d8199900409a14802ac197d8e56d66911728360405161065791815260200190565b60405180910390a3600160045592915050565b5f80546001600160a01b031633146106955760405163e2aae06b60e01b815260040160405180910390fd5b5f8481526002602052604090205460ff16156106cb5760405163e7743e3160e01b81526004810185905260240160405180910390fd5b6106d48261035e565b5f858152600260205260409020805460ff19166001179055905080156107b8576040516323b872dd60e01b81526001600160a01b038481166004830152306024830152604482018390527f000000000000000000000000000000000000000000000000000000000000000016906323b872dd906064016020604051808303815f875af1158015610766573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061078a91906109c7565b6107a7576040516312171d8360e31b815260040160405180910390fd5b5f8481526001602052604090208190555b826001600160a01b0316847fb16708100112dc43552926992ba0fe463de6beaae2605321375f73c362617877836040516107f491815260200190565b60405180910390a39392505050565b805f0361080e575050565b60405163a9059cbb60e01b81526001600160a01b038381166004830152602482018390527f0000000000000000000000000000000000000000000000000000000000000000169063a9059cbb906044016020604051808303815f875af1925050508015610898575060408051601f3d908101601f19168201909252610895918101906109c7565b60015b156108aa5780156108a857505050565b505b6001600160a01b0382165f90815260036020526040812080548392906108d1908490610a30565b90915550506040518181526001600160a01b038316907f648ec643b30463f72debf7027a0f9ff84bbdf4dc1a2a7ab973cb77dec53265689060200160405180910390a25050565b5f60208284031215610928575f5ffd5b5035919050565b80356001600160a01b0381168114610945575f5ffd5b919050565b5f6020828403121561095a575f5ffd5b6109638261092f565b9392505050565b5f5f6040838503121561097b575f5ffd5b8235915061098b6020840161092f565b90509250929050565b5f5f5f606084860312156109a6575f5ffd5b833592506109b66020850161092f565b929592945050506040919091013590565b5f602082840312156109d7575f5ffd5b81518015158114610963575f5ffd5b634e487b7160e01b5f52601160045260245ffd5b808202811582820484141761039a5761039a6109e6565b5f82610a2b57634e487b7160e01b5f52601260045260245ffd5b500490565b8082018082111561039a5761039a6109e656fea26469706673582212209f00ed0d428a6e11a7850aecf227fe901ff79db94cb31b1a9c1f9201c5f0bd5a64736f6c634300081c0033"
 }

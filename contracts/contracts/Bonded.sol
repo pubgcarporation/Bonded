@@ -4,6 +4,16 @@ pragma solidity ^0.8.24;
 import {IERC20} from "./interfaces/IERC20.sol";
 import {IProviderBond, IEvaluatorStake} from "./interfaces/IBonds.sol";
 
+/// @dev Minimal view used to confirm the bond modules settle in the same token as the core.
+interface IUsdcHolder {
+    function usdc() external view returns (address);
+}
+
+/// @notice USDC job escrow with provider bonds and ERC-8004 evaluator stake.
+/// @dev Custody risk: all three protocol contracts pool Arc USDC, which its issuer can blocklist.
+///      If the issuer freezes a custody contract, funds held there cannot move until the restriction
+///      is lifted. Failed individual payouts are recorded as credits, but a frozen custody address
+///      cannot pay them out. Accepted as an issuer-dependency risk; monitor issuer restrictions.
 contract Bonded {
     enum Status { Posted, AgentPending, Open, Claimed, Submitted, Completed, Rejected, Expired, Cancelled }
 
@@ -73,6 +83,7 @@ contract Bonded {
     error RatingWindowClosed();
     error TransferFailed();
     error ZeroAddress();
+    error TokenMismatch(address module);
     error InvalidFeeBP();
     error BadScore();
     error OwnerApplied();
@@ -88,6 +99,8 @@ contract Bonded {
     constructor(address usdc_, address providerBond_, address evaluatorStake_, uint16 evaluatorFeeBP_) {
         if (usdc_ == address(0) || providerBond_ == address(0) || evaluatorStake_ == address(0)) revert ZeroAddress();
         if (evaluatorFeeBP_ > 10_000) revert InvalidFeeBP();
+        if (IUsdcHolder(providerBond_).usdc() != usdc_) revert TokenMismatch(providerBond_);
+        if (IUsdcHolder(evaluatorStake_).usdc() != usdc_) revert TokenMismatch(evaluatorStake_);
         usdc = IERC20(usdc_);
         providerBond = IProviderBond(providerBond_);
         evaluatorStake = IEvaluatorStake(evaluatorStake_);

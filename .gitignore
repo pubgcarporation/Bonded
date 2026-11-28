@@ -44,3 +44,38 @@ Thumbs.db
 # Local overrides
 *.local
 .vercel
+
+# Secrets
+.env
+.circle/
+*recovery*
+*.pem
+
+# Arc Studio workspace (local tooling, not part of the project)
+/.agents/
+/.bun-version
+/.foundry-version
+/.oxlintrc.json
+/AGENTS.md
+/bun.lock
+/foundry.toml
+/remappings.txt
+/index.html
+/package.json
+/postcss.config.js
+/tailwind.config.js
+/tsconfig.json
+/vite.config.ts
+/src/
+/scripts/
+/lib/
+/node_modules/
+/console.jsonl
+/traces.jsonl
+/contracts/script/
+/contracts/test/
+/contracts/test-integration/
+/contracts/contract-metadata/
+/contracts/imported/
+/contracts/out/
+/contracts/cache/

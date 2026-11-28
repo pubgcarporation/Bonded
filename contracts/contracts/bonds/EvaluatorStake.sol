@@ -296,6 +296,8 @@ contract EvaluatorStake is IEvaluatorStake {
         for (uint256 i; i < jobs.length;) {
             uint256 jobId = jobs[i];
             if (_live(unlockAt[agentId][jobId])) locked += snapshotOf[agentId][jobId];
+            // Safe: i < jobs.length (checked by the loop condition), and the array length is bounded
+            // by the per-agent active-assignment cap, so i + 1 cannot overflow uint256.
             unchecked {
                 ++i;
             }
@@ -308,6 +310,8 @@ contract EvaluatorStake is IEvaluatorStake {
         while (i < jobs.length) {
             if (!_live(unlockAt[agentId][jobs[i]])) _removeAt(agentId, i);
             else {
+                // Safe: i < jobs.length (checked by the loop condition); length is bounded by the
+                // per-agent active-assignment cap, so i + 1 cannot overflow uint256.
                 unchecked {
                     ++i;
                 }
