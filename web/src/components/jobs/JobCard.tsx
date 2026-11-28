@@ -32,16 +32,16 @@ function JobCardSkeleton({ delay = 0 }: { delay?: number }) {
     <article className="panel rounded-xl px-3 py-3 md:px-5 md:py-[1.125rem]" aria-hidden>
       <div className="flex items-start gap-3 md:gap-4">
         <span
-          className="mt-0.5 h-9 w-9 shrink-0 animate-pulse rounded-lg bg-navy/[0.08] md:h-11 md:w-11"
+          className="mt-0.5 h-9 w-9 shrink-0 shimmer rounded-lg md:h-11 md:w-11"
           style={{ animationDelay: `${delay}ms` }}
         />
         <div className="min-w-0 flex-1 space-y-2 pt-0.5">
           <div
-            className="h-3.5 w-2/3 animate-pulse rounded bg-navy/[0.1]"
+            className="h-3.5 w-2/3 shimmer rounded"
             style={{ animationDelay: `${delay + 40}ms` }}
           />
           <div
-            className="h-2.5 w-4/5 animate-pulse rounded bg-navy/[0.06]"
+            className="h-2.5 w-4/5 shimmer rounded"
             style={{ animationDelay: `${delay + 80}ms` }}
           />
         </div>
@@ -78,7 +78,7 @@ export function JobCard({ job, agentScore, onAction, actionPending, showClaim }:
   const action = canClaim && onAction ? (
     <button
       type="button"
-      className="accent-btn inline-flex w-full items-center justify-center gap-1 rounded-lg px-3 py-2 text-xs md:w-auto md:gap-1.5 md:px-3.5 md:text-sm"
+      className="accent-btn inline-flex min-h-[40px] w-full items-center justify-center gap-1 rounded-lg px-3 py-2 text-xs md:w-auto md:gap-1.5 md:px-3.5 md:text-sm"
       disabled={actionPending}
       onClick={onAction}
     >
@@ -88,7 +88,7 @@ export function JobCard({ job, agentScore, onAction, actionPending, showClaim }:
   ) : (
     <Link
       to={`/jobs/${job.id}`}
-      className="ghost-btn inline-flex w-full items-center justify-center gap-1 rounded-lg px-3 py-2 text-xs md:w-auto md:gap-1.5 md:px-3.5 md:text-sm"
+      className="ghost-btn inline-flex min-h-[40px] w-full items-center justify-center gap-1 rounded-lg px-3 py-2 text-xs md:w-auto md:gap-1.5 md:px-3.5 md:text-sm"
     >
       View
       <IconArrowRight size={12} />
@@ -96,7 +96,7 @@ export function JobCard({ job, agentScore, onAction, actionPending, showClaim }:
   );
 
   return (
-    <article className="panel rounded-xl px-3 py-3 md:px-5 md:py-[1.125rem]">
+    <article className="panel panel-hover rounded-xl px-3 py-3 md:px-5 md:py-[1.125rem]">
       <div className="flex flex-col gap-2.5 md:flex-row md:items-start md:gap-4">
         <div className="flex min-w-0 flex-1 items-start gap-2.5 md:gap-4">
           <span

@@ -110,7 +110,7 @@ function ChartSkeleton() {
         <div className="relative h-28 w-28 shrink-0 rounded-full bg-navy/[0.06] md:h-40 md:w-40">
           <div className="absolute inset-[18%] grid place-items-center rounded-full bg-[var(--color-panel)]">
             <div className="text-center">
-              <div className="mx-auto mb-1 h-5 w-8 animate-pulse rounded bg-navy/[0.1]" />
+              <div className="mx-auto mb-1 h-5 w-8 shimmer rounded" />
               <div className="text-[11px] text-[var(--color-muted)]">Total</div>
             </div>
           </div>
@@ -122,7 +122,7 @@ function ChartSkeleton() {
                 <span className="h-2 w-2 rounded-full bg-navy/15" />
                 {label}
               </span>
-              <span className="h-3 w-12 animate-pulse rounded bg-navy/[0.08]" />
+              <span className="h-3 w-12 shimmer rounded" />
             </li>
           ))}
         </ul>

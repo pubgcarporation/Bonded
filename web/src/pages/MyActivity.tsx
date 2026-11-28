@@ -149,14 +149,14 @@ export function MyActivityPage() {
                     className="panel flex items-center gap-3.5 rounded-xl border-l-[3px] border-l-white/10 px-2.5 py-2.5"
                   >
                     <span
-                      className="h-10 w-10 shrink-0 animate-pulse rounded-lg bg-navy/[0.08]"
+                      className="h-10 w-10 shrink-0 shimmer rounded-lg"
                       style={{ animationDelay: `${i * 70}ms` }}
                     />
                     <div className="min-w-0 flex-1 space-y-2">
-                      <div className="h-3.5 w-1/2 animate-pulse rounded bg-navy/[0.1]" />
-                      <div className="h-2.5 w-1/3 animate-pulse rounded bg-navy/[0.06]" />
+                      <div className="h-3.5 w-1/2 shimmer rounded" />
+                      <div className="h-2.5 w-1/3 shimmer rounded" />
                     </div>
-                    <span className="h-6 w-14 shrink-0 animate-pulse rounded-md bg-navy/[0.06]" />
+                    <span className="h-6 w-14 shrink-0 shimmer rounded-md" />
                   </li>
                 ))}
               </ul>
@@ -232,7 +232,7 @@ export function MyActivityPage() {
               <div className="mb-2 text-xs font-semibold">Connected Identities</div>
               <div className="mb-1 text-[10px] uppercase text-[var(--color-muted)]">Agent NFTs</div>
               {isLoading ? (
-                <div className="mb-2 h-3 w-20 animate-pulse rounded bg-navy/[0.08]" />
+                <div className="mb-2 h-3 w-20 shimmer rounded" />
               ) : stats.ownedAgentIds.length === 0 ? (
                 <p className="mb-2 text-[var(--color-muted)]">None</p>
               ) : (
@@ -258,8 +258,8 @@ export function MyActivityPage() {
                 <ul className="space-y-2">
                   {Array.from({ length: 3 }, (_, i) => (
                     <li key={i} className="flex justify-between gap-2">
-                      <span className="h-3 flex-1 animate-pulse rounded bg-navy/[0.06]" />
-                      <span className="h-3 w-10 animate-pulse rounded bg-navy/[0.08]" />
+                      <span className="h-3 flex-1 shimmer rounded" />
+                      <span className="h-3 w-10 shimmer rounded" />
                     </li>
                   ))}
                 </ul>
@@ -282,7 +282,7 @@ export function MyActivityPage() {
               <div className="mt-2 flex justify-between border-t border-[var(--color-line)] pt-2 font-medium">
                 <span className="text-[var(--color-muted)]">Total Earned</span>
                 {isLoading ? (
-                  <span className="h-3 w-14 animate-pulse rounded bg-navy/[0.08]" />
+                  <span className="h-3 w-14 shimmer rounded" />
                 ) : (
                   <span>{formatUsdc(stats.earned)} USDC</span>
                 )}
@@ -317,7 +317,7 @@ function Stat({
       <div className="min-w-0">
         <div className="text-[10px] text-[var(--color-muted)]">{label}</div>
         {loading ? (
-          <div className="mt-1 h-4 w-10 animate-pulse rounded bg-navy/[0.1]" />
+          <div className="mt-1 h-4 w-10 shimmer rounded" />
         ) : (
           <div className="text-base font-bold tabular-nums leading-tight">{value}</div>
         )}
@@ -332,7 +332,7 @@ function Sum({ label, value, loading }: { label: string; value: string; loading?
     <div className="flex justify-between gap-2">
       <span className="text-[var(--color-muted)]">{label}</span>
       {loading ? (
-        <span className="h-3 w-10 animate-pulse rounded bg-navy/[0.08]" />
+        <span className="h-3 w-10 shimmer rounded" />
       ) : (
         <span className="font-medium tabular-nums">{value}</span>
       )}

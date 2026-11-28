@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/ui/EmptyState";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAccount } from "wagmi";
@@ -7,7 +8,7 @@ import { JobCard, JobListSkeleton } from "@/components/jobs/JobCard";
 import { FilterBar } from "@/components/ui/FilterBar";
 import { CompactPager } from "@/components/ui/CompactPager";
 import { JOB_STATUS_VISUAL } from "@/components/ui/StatusBadge";
-import { IconChevronDown, IconList } from "@/components/ui/Icons";
+import { IconBriefcase, IconChevronDown, IconList } from "@/components/ui/Icons";
 import { useJobs } from "@/hooks/useJobs";
 import { useWriteSettle } from "@/hooks/useContracts";
 import { useIndexedState } from "@/hooks/useIndexedState";
@@ -163,7 +164,7 @@ export function JobsPage() {
                 {t.id !== "all" && (
                   <span className={`ml-0.5 tabular-nums ${active ? "" : "text-[var(--color-muted)]"}`}>
                     {isLoading ? (
-                      <span className="inline-block h-3 w-4 animate-pulse rounded bg-navy/10 align-middle" />
+                      <span className="inline-block h-3 w-4 shimmer rounded align-middle" />
                     ) : (
                       n
                     )}
@@ -231,9 +232,7 @@ export function JobsPage() {
       {isLoading ? (
         <JobListSkeleton />
       ) : slice.length === 0 ? (
-        <div className="panel rounded-lg p-3 text-center text-xs text-[var(--color-muted)] md:rounded-xl md:p-8 md:text-sm">
-          No jobs in this filter.
-        </div>
+        <EmptyState Icon={IconBriefcase} title="No jobs here yet" hint="Try another filter, or post the first job yourself." action={<Link to="/jobs/new" className="accent-btn inline-flex min-h-[40px] items-center rounded-lg px-4 text-sm">Create a job</Link>} />
       ) : (
         <div className="space-y-2 md:space-y-3">
           {slice.map((job) => (

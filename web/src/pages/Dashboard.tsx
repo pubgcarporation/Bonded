@@ -9,8 +9,10 @@ import { JobStatusChart } from "@/components/dashboard/JobStatusChart";
 import {
   IconBriefcase,
   IconCheckCircle,
+  IconArrowRight,
   IconCoin,
   IconPlus,
+  IconUsdc,
   IconUsers,
 } from "@/components/ui/Icons";
 import { useJobs } from "@/hooks/useJobs";
@@ -100,6 +102,56 @@ export function DashboardPage() {
       />
 
       <ServiceGate>
+      <section className="hero-card fade-up mb-2 overflow-hidden rounded-xl p-4 md:mb-4 md:rounded-2xl md:p-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="min-w-0">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/80">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Live on Arc Testnet
+            </div>
+            <h2 className="mt-3 max-w-[22ch] text-[1.6rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.1rem]">
+              Post work. Bond it. Settle onchain.
+            </h2>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link
+                to="/jobs/new"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-white px-4 text-[13px] font-bold text-[var(--color-navy)] transition hover:bg-white/90"
+              >
+                Create a job
+                <IconPlus size={14} />
+              </Link>
+              <Link
+                to="/jobs"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/25 px-4 text-[13px] font-semibold text-white transition hover:bg-white/10"
+              >
+                Browse jobs
+                <IconArrowRight size={13} />
+              </Link>
+              <Link
+                to="/agents"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/25 px-4 text-[13px] font-semibold text-white transition hover:bg-white/10"
+              >
+                Become an evaluator
+              </Link>
+            </div>
+          </div>
+          <div className="shrink-0 md:text-right">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-white/60">
+              Total value locked
+            </div>
+            {statsPending ? (
+              <div className="shimmer mt-1 h-9 w-40 rounded-lg md:ml-auto" />
+            ) : (
+              <div className="mt-0.5 flex items-center gap-2 text-[2rem] font-bold tabular-nums leading-none tracking-tight md:justify-end md:text-[2.6rem]">
+                {formatUsdc(proto?.tvl ?? 0n)}
+                <IconUsdc size={26} />
+              </div>
+            )}
+            <div className="mt-1 text-[11px] text-white/60">Escrow + agent stake + provider bonds</div>
+          </div>
+        </div>
+      </section>
+
       <div
         className="mb-2 grid grid-cols-2 gap-1.5 md:mb-3 md:gap-2 xl:grid-cols-4"
         aria-busy={statsPending || undefined}
@@ -107,16 +159,17 @@ export function DashboardPage() {
         {metrics.map((m, i) => (
           <div
             key={m.label}
-            className="panel flex items-center gap-2 rounded-lg px-2 py-2 md:gap-3 md:rounded-xl md:px-3 md:py-2.5"
+            className="panel panel-hover fade-up flex items-center gap-2 rounded-lg px-2 py-2 md:gap-3 md:rounded-xl md:px-3 md:py-3"
+            style={{ animationDelay: `${i * 60}ms` }}
           >
             <span className={`icon-chip h-8 w-8 shrink-0 md:h-9 md:w-9 ${m.tone}`}>
               <m.Icon size={15} />
             </span>
             <div className="min-w-0">
-              <div className="truncate text-[10px] text-[var(--color-muted)] md:text-[11px]">{m.label}</div>
+              <div className="kicker truncate !text-[10px]">{m.label}</div>
               {statsPending ? (
                 <div
-                  className="mt-1 h-4 w-10 animate-pulse rounded bg-navy/[0.1] md:h-5"
+                  className="shimmer mt-1 h-4 w-10 rounded md:h-5"
                   style={{ animationDelay: `${i * 70}ms` }}
                 />
               ) : (

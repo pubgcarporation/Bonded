@@ -1,3 +1,5 @@
+import { EmptyState } from "@/components/ui/EmptyState";
+import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { useAccount } from "wagmi";
 import { ServiceGate } from "@/components/layout/ServiceUnreachable";
@@ -5,7 +7,7 @@ import { TopHeader } from "@/components/layout/TopHeader";
 import { JobCard, JobListSkeleton } from "@/components/jobs/JobCard";
 import { FilterBar } from "@/components/ui/FilterBar";
 import { JOB_STATUS_VISUAL } from "@/components/ui/StatusBadge";
-import { IconList } from "@/components/ui/Icons";
+import { IconBriefcase, IconList } from "@/components/ui/Icons";
 import { useWriteSettle } from "@/hooks/useContracts";
 import { useJobs } from "@/hooks/useJobs";
 import { useIndexedState } from "@/hooks/useIndexedState";
@@ -140,9 +142,7 @@ export function MyJobsPage() {
           {isLoading ? (
             <JobListSkeleton count={4} />
           ) : filtered.length === 0 ? (
-            <div className="panel rounded-lg p-3 text-center text-xs text-[var(--color-muted)] md:rounded-xl md:p-8 md:text-sm">
-              No jobs for this filter.
-            </div>
+            <EmptyState Icon={IconBriefcase} title="Nothing in this view" hint="Jobs you create, claim or evaluate will show up here." action={<Link to="/jobs/new" className="accent-btn inline-flex min-h-[40px] items-center rounded-lg px-4 text-sm">Create a job</Link>} />
           ) : (
             <div className="space-y-2 md:space-y-3">
               {filtered.map((job) => (

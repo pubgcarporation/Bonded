@@ -1096,8 +1096,8 @@ function AgentDetailSkeleton({ agentId }: { agentId: bigint }) {
             <span>Agent #{String(agentId)}</span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="h-7 w-40 animate-pulse rounded bg-navy/[0.1]" />
-            <span className="h-5 w-14 animate-pulse rounded-md bg-navy/[0.06]" />
+            <div className="h-7 w-40 shimmer rounded" />
+            <span className="h-5 w-14 shimmer rounded-md" />
           </div>
         </div>
       </div>
@@ -1105,18 +1105,18 @@ function AgentDetailSkeleton({ agentId }: { agentId: bigint }) {
       <section className="panel rounded-md p-1 md:rounded-xl md:p-3.5 md:p-4">
         <div className="flex flex-col gap-1.5 md:gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex min-w-0 gap-3">
-            <span className="h-[72px] w-[72px] shrink-0 animate-pulse rounded-xl bg-navy/[0.08]" />
+            <span className="h-[72px] w-[72px] shrink-0 shimmer rounded-xl" />
             <div className="min-w-0 space-y-2 pt-1">
-              <div className="h-5 w-36 animate-pulse rounded bg-navy/[0.1]" />
-              <div className="h-3 w-56 animate-pulse rounded bg-navy/[0.06]" />
-              <div className="h-3 w-44 animate-pulse rounded bg-navy/[0.05]" />
+              <div className="h-5 w-36 shimmer rounded" />
+              <div className="h-3 w-56 shimmer rounded" />
+              <div className="h-3 w-44 shimmer rounded" />
             </div>
           </div>
           <div className="grid shrink-0 grid-cols-2 gap-x-2 gap-y-0.5 md:gap-x-6 md:gap-y-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
             {["Average Rating", "Jobs Completed", "Jobs In Progress", "Success Rate"].map((label) => (
               <div key={label}>
                 <div className="text-[10px] text-[var(--color-muted)]">{label}</div>
-                <div className="mt-1 h-5 w-12 animate-pulse rounded bg-navy/[0.1]" />
+                <div className="mt-1 h-5 w-12 shimmer rounded" />
               </div>
             ))}
           </div>
@@ -1148,7 +1148,7 @@ function AgentDetailSkeleton({ agentId }: { agentId: bigint }) {
               </span>
               <div className="min-w-0">
                 <div className="text-[10px] text-[var(--color-muted)]">{c.label}</div>
-                <div className="mt-1 h-4 w-16 animate-pulse rounded bg-navy/[0.1]" />
+                <div className="mt-1 h-4 w-16 shimmer rounded" />
               </div>
             </div>
           ))}
@@ -1158,11 +1158,11 @@ function AgentDetailSkeleton({ agentId }: { agentId: bigint }) {
           <div className="panel rounded-md p-1 md:rounded-xl md:p-3.5">
             <h3 className="mb-3 text-sm font-semibold">Stake Details</h3>
             <div className="flex items-center gap-4">
-              <div className="h-28 w-28 shrink-0 animate-pulse rounded-full bg-navy/[0.06]" />
+              <div className="h-28 w-28 shrink-0 shimmer rounded-full" />
               <div className="flex-1 space-y-2">
-                <div className="h-3 w-full animate-pulse rounded bg-navy/[0.08]" />
-                <div className="h-3 w-4/5 animate-pulse rounded bg-navy/[0.06]" />
-                <div className="h-3 w-3/5 animate-pulse rounded bg-navy/[0.05]" />
+                <div className="h-3 w-full shimmer rounded" />
+                <div className="h-3 w-4/5 shimmer rounded" />
+                <div className="h-3 w-3/5 shimmer rounded" />
               </div>
             </div>
           </div>
@@ -1174,7 +1174,7 @@ function AgentDetailSkeleton({ agentId }: { agentId: bigint }) {
                 className="flex items-center justify-between gap-2 border-b border-[var(--color-line)] py-2 last:border-0"
               >
                 <span className="text-xs text-[var(--color-muted)]">{label}</span>
-                <span className="h-3.5 w-14 animate-pulse rounded bg-navy/[0.1]" />
+                <span className="h-3.5 w-14 shimmer rounded" />
               </div>
             ))}
           </div>

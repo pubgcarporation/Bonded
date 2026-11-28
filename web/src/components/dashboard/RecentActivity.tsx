@@ -28,12 +28,12 @@ export function RecentActivity() {
           {Array.from({ length: PAGE }, (_, i) => (
             <li key={i} className="flex items-start gap-2 md:gap-3">
               <span
-                className="mt-0.5 h-7 w-7 shrink-0 animate-pulse rounded-lg bg-navy/[0.08] md:h-8 md:w-8"
+                className="mt-0.5 h-7 w-7 shrink-0 shimmer rounded-lg md:h-8 md:w-8"
                 style={{ animationDelay: `${i * 70}ms` }}
               />
               <div className="min-w-0 flex-1 space-y-1.5 pt-1">
-                <div className="h-3 w-3/5 animate-pulse rounded bg-navy/[0.1]" />
-                <div className="h-2.5 w-2/5 animate-pulse rounded bg-navy/[0.06]" />
+                <div className="h-3 w-3/5 shimmer rounded" />
+                <div className="h-2.5 w-2/5 shimmer rounded" />
               </div>
             </li>
           ))}

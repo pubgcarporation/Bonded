@@ -55,7 +55,7 @@ export function Sidebar() {
             to={to}
             end={to === "/"}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+              `relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                 isActive
                   ? "bg-accent/10 text-[var(--color-accent)]"
                   : "text-[var(--color-muted)] hover:bg-navy/[0.03] hover:text-[var(--color-text)]"
@@ -64,6 +64,9 @@ export function Sidebar() {
           >
             {({ isActive }) => (
               <>
+                {isActive && (
+                  <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[var(--color-accent)]" />
+                )}
                 <Icon size={18} className={isActive ? "text-[var(--color-accent)]" : "opacity-80"} />
                 {label}
               </>
@@ -97,7 +100,7 @@ export function Sidebar() {
                 TVL
               </span>
               {pending ? (
-                <span className="h-3.5 w-16 animate-pulse rounded bg-navy/10" />
+                <span className="h-3.5 w-16 shimmer rounded" />
               ) : (
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-accent)]">
                   {formatUsdc(tvl)}
@@ -131,7 +134,7 @@ function Row({
     <div className="mb-1.5 flex justify-between gap-2 text-xs">
       <span className="text-[var(--color-muted)]">{label}</span>
       {loading ? (
-        <span className={`h-3.5 animate-pulse rounded bg-navy/10 ${usdc ? "w-14" : "w-8"}`} />
+        <span className={`h-3.5 shimmer rounded ${usdc ? "w-14" : "w-8"}`} />
       ) : (
         <span className="inline-flex items-center gap-1 font-medium tabular-nums">
           {value}

@@ -5,26 +5,26 @@ import { formatScore, formatUsdc, shortAddr } from "@/utils/format";
 
 export function AgentCardSkeleton({ delay = 0 }: { delay?: number }) {
   return (
-    <article className="panel flex flex-col rounded-xl px-3 py-3 md:p-4" aria-hidden>
+    <article className="panel panel-hover flex flex-col rounded-xl px-3 py-3 md:p-4" aria-hidden>
       <div className="mb-2 flex items-start justify-between gap-2 md:mb-3">
         <div className="flex min-w-0 items-center gap-2.5 md:gap-3">
           <span
-            className="h-9 w-9 shrink-0 animate-pulse rounded-lg bg-navy/[0.08] md:h-11 md:w-11"
+            className="h-9 w-9 shrink-0 shimmer rounded-lg md:h-11 md:w-11"
             style={{ animationDelay: `${delay}ms` }}
           />
           <div className="min-w-0 space-y-1.5">
-            <div className="h-3.5 w-28 animate-pulse rounded bg-navy/[0.1]" />
-            <div className="h-2.5 w-20 animate-pulse rounded bg-navy/[0.06]" />
+            <div className="h-3.5 w-28 shimmer rounded" />
+            <div className="h-2.5 w-20 shimmer rounded" />
           </div>
         </div>
-        <span className="h-5 w-14 animate-pulse rounded-md bg-navy/[0.06]" />
+        <span className="h-5 w-14 shimmer rounded-md" />
       </div>
       <div className="mb-3 grid grid-cols-2 gap-2 md:grid-cols-4">
         {Array.from({ length: 4 }, (_, i) => (
-          <div key={i} className="h-8 animate-pulse rounded bg-navy/[0.05]" />
+          <div key={i} className="h-8 shimmer rounded" />
         ))}
       </div>
-      <div className="mt-auto h-8 w-full animate-pulse rounded-lg bg-navy/[0.06] md:ml-auto md:w-24" />
+      <div className="mt-auto h-8 w-full shimmer rounded-lg md:ml-auto md:w-24" />
     </article>
   );
 }
@@ -51,7 +51,7 @@ export function AgentCard({ agent }: { agent: IndexedAgent }) {
         : "bg-navy/8 text-[var(--color-muted)]";
 
   return (
-    <article className="panel flex flex-col rounded-xl px-3 py-3 md:p-4">
+    <article className="panel panel-hover flex flex-col rounded-xl px-3 py-3 md:p-4">
       <div className="mb-2 flex items-start justify-between gap-2 md:mb-3">
         <div className="flex min-w-0 items-center gap-2.5 md:gap-3">
           <RobotIcon seed={agent.id} size={36} className="md:hidden" />

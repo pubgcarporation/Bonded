@@ -1187,15 +1187,15 @@ function ApplyAgentMenu({
 function JobDetailSkeleton() {
   return (
     <div>
-      <div className="mb-2 h-3 w-24 animate-pulse rounded bg-navy/[0.06]" />
+      <div className="mb-2 h-3 w-24 shimmer rounded" />
       <div className="mb-1.5 flex flex-wrap items-start md:mb-3 justify-between gap-3">
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex items-center gap-2">
-            <span className="h-3 w-16 animate-pulse rounded bg-navy/[0.08]" />
-            <span className="h-5 w-14 animate-pulse rounded-md bg-navy/[0.06]" />
+            <span className="h-3 w-16 shimmer rounded" />
+            <span className="h-5 w-14 shimmer rounded-md" />
           </div>
-          <div className="h-7 w-2/3 max-w-md animate-pulse rounded bg-navy/[0.1]" />
-          <div className="h-3 w-1/2 max-w-sm animate-pulse rounded bg-navy/[0.06]" />
+          <div className="h-7 w-2/3 max-w-md shimmer rounded" />
+          <div className="h-3 w-1/2 max-w-sm shimmer rounded" />
         </div>
       </div>
 
@@ -1207,8 +1207,8 @@ function JobDetailSkeleton() {
             </span>
             <div className="min-w-0">
               <div className="text-[10px] uppercase tracking-wide text-[var(--color-muted)]">{m.label}</div>
-              <div className="mt-1 h-4 w-20 animate-pulse rounded bg-navy/[0.1]" />
-              <div className="mt-1.5 h-2.5 w-24 animate-pulse rounded bg-navy/[0.05]" />
+              <div className="mt-1 h-4 w-20 shimmer rounded" />
+              <div className="mt-1.5 h-2.5 w-24 shimmer rounded" />
             </div>
           </div>
         ))}
@@ -1230,15 +1230,15 @@ function JobDetailSkeleton() {
       </div>
 
       <div className="panel space-y-3 rounded-md p-1 md:rounded-xl md:p-4">
-        <div className="h-3.5 w-28 animate-pulse rounded bg-navy/[0.1]" />
-        <div className="h-2.5 w-full animate-pulse rounded bg-navy/[0.06]" />
-        <div className="h-2.5 w-4/5 animate-pulse rounded bg-navy/[0.06]" />
-        <div className="h-2.5 w-3/5 animate-pulse rounded bg-navy/[0.05]" />
+        <div className="h-3.5 w-28 shimmer rounded" />
+        <div className="h-2.5 w-full shimmer rounded" />
+        <div className="h-2.5 w-4/5 shimmer rounded" />
+        <div className="h-2.5 w-3/5 shimmer rounded" />
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {Array.from({ length: 4 }, (_, i) => (
             <div key={i} className="flex justify-between gap-2 border-b border-[var(--color-line)] py-2">
-              <span className="h-3 w-20 animate-pulse rounded bg-navy/[0.06]" />
-              <span className="h-3 w-16 animate-pulse rounded bg-navy/[0.1]" />
+              <span className="h-3 w-20 shimmer rounded" />
+              <span className="h-3 w-16 shimmer rounded" />
             </div>
           ))}
         </div>

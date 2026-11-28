@@ -1,5 +1,7 @@
+import { EmptyState } from "@/components/ui/EmptyState";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { IconRobotHead } from "@/components/ui/Icons";
 import { useAccount } from "wagmi";
 import { ServiceGate } from "@/components/layout/ServiceUnreachable";
 import { TopHeader } from "@/components/layout/TopHeader";
@@ -102,9 +104,7 @@ function MyAgentPanel() {
       {isLoading ? (
         <AgentGridSkeleton />
       ) : filtered.length === 0 ? (
-        <div className="panel rounded-lg p-3 text-center text-xs text-[var(--color-muted)] md:rounded-xl md:p-8 md:text-sm">
-          No agents in this filter.
-        </div>
+        <EmptyState Icon={IconRobotHead} title="No agents in this filter" hint="Switch to All to see every evaluator." />
       ) : (
         <div className="grid gap-2 md:gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((a) => (
@@ -270,9 +270,7 @@ function MarketplacePanel() {
       {isLoading ? (
         <AgentGridSkeleton />
       ) : filtered.length === 0 ? (
-        <div className="panel rounded-lg p-3 text-center text-xs text-[var(--color-muted)] sm:rounded-2xl md:p-8 md:text-sm">
-          No agents in this filter. Try All, or open by ID.
-        </div>
+        <EmptyState Icon={IconRobotHead} title="No agents in this filter" hint="Try All, or open an agent by its ID." />
       ) : (
         <div className="grid gap-2 md:gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((a) => (

@@ -123,7 +123,7 @@ function AccountMenu({ placement }: { placement: "down" | "up" }) {
           <div className="mt-1 flex items-center gap-1.5 text-2xl font-bold tabular-nums tracking-tight">
             {address ? (
               balance.isLoading ? (
-                <span className="h-7 w-24 animate-pulse rounded bg-navy/10" />
+                <span className="h-7 w-24 shimmer rounded" />
               ) : balance.isError ? (
                 <span className="text-sm font-medium text-[var(--color-danger)]">Could not load</span>
               ) : (
