@@ -5,7 +5,7 @@ import { useIndexedState, useResetIndexed } from "@/hooks/useIndexedState";
 import { MobileNav } from "./MobileNav";
 import { PullToRefresh } from "./PullToRefresh";
 import { ServiceProvider } from "./ServiceUnreachable";
-import { Sidebar } from "./Sidebar";
+import { TopNav } from "./TopNav";
 
 const TITLES: [RegExp, string][] = [
   [/^\/$/, "Dashboard"],
@@ -31,11 +31,9 @@ export function AppShell() {
   const down = isFetched && isError && !data && !isFetching;
 
   return (
-    <div className="flex min-h-screen">
-      <div className="sticky top-0 hidden h-screen md:block">
-        <Sidebar />
-      </div>
-      <main className="shell-main min-w-0 flex-1 overflow-x-clip px-2 py-2 pb-[104px] md:px-4 md:py-5 md:pb-5 lg:px-5 lg:pr-6">
+    <div className="flex min-h-screen flex-col">
+      <TopNav />
+      <main className="shell-main mx-auto w-full min-w-0 max-w-[1320px] flex-1 overflow-x-clip px-3 py-4 pb-[104px] md:px-6 md:py-6 md:pb-10 xl:px-10">
         <ServiceProvider down={down} retry={() => void resetIndexed()}>
           <Outlet />
         </ServiceProvider>
