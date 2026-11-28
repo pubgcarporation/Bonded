@@ -1,6 +1,9 @@
+import { useEffect, useState } from "react";
+import { usePrivy } from "@privy-io/react-auth";
 import { useAccount } from "wagmi";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
+import { SplashScreen } from "@/components/layout/SplashScreen";
 import { EntrancePage } from "@/pages/Entrance";
 import { DashboardPage } from "@/pages/Dashboard";
 import { JobsPage } from "@/pages/Jobs";
@@ -15,10 +18,20 @@ import { FaqPage } from "@/pages/Faq";
 
 export default function App() {
   const { isConnected, isReconnecting } = useAccount();
+  const { ready } = usePrivy();
+
+  // Never hang on the splash: if login can't initialise (e.g. a blocked origin), show the page anyway.
+  const [waited, setWaited] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setWaited(true), 6000);
+    return () => clearTimeout(t);
+  }, []);
+
+  if (!waited && (!ready || isReconnecting)) return <SplashScreen />;
 
   return (
     <BrowserRouter>
-      {!isConnected && !isReconnecting ? (
+      {!isConnected ? (
         <EntrancePage />
       ) : (
         <Routes>

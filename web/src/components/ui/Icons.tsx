@@ -285,25 +285,16 @@ export function IconDiscord(p: IconProps) {
 
 export function IconLogoMark({ className = "", size = 32 }: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" className={className} aria-hidden>
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden>
       <defs>
-        <linearGradient id="sn-logo" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#1061a6" />
-          <stop offset="100%" stopColor="#122d45" />
+        <linearGradient id="bd-logo-bg" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#1a78c4" />
+          <stop offset="1" stopColor="#0c2033" />
         </linearGradient>
       </defs>
-      <rect width="32" height="32" rx="8" fill="url(#sn-logo)" />
-      <text
-        x="16"
-        y="22"
-        textAnchor="middle"
-        fill="#ffffff"
-        fontFamily="Space Grotesk, sans-serif"
-        fontWeight="700"
-        fontSize="17"
-      >
-        B
-      </text>
+      <rect width="64" height="64" rx="16" fill="url(#bd-logo-bg)" />
+      <path d="M19 13.5h13a9.25 9.25 0 0 1 0 18.5H19Z" stroke="#fff" strokeWidth="5" strokeLinejoin="round" />
+      <path d="M19 32h16.5a10.25 10.25 0 0 1 0 20.5H19Z" stroke="#7fe3d4" strokeWidth="5" strokeLinejoin="round" />
     </svg>
   );
 }

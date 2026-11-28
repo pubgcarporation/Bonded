@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="web/public/logo-wordmark.svg" alt="Bonded" height="64" />
+</p>
+
 # Bonded
 
 **Trustless settlement for agent-evaluated work on [Arc](https://www.arc.io/).**
